@@ -27,33 +27,25 @@ export function IconServiceConsulting({ className, title, ...p }: IconProps) {
   );
 }
 
-/** Повышение качества сварки — цилиндрическое сопло с вольфрамовым электродом */
+/** Повышение качества сварки — MAG-горелка и угловой шов */
 export function IconServiceTigTorch({ className, title, ...p }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       className={className ?? base}
       aria-hidden={title ? undefined : true}
       role={title ? 'img' : undefined}
       {...p}
     >
       {title ? <title>{title}</title> : null}
-      <path d="M3 22h14" />
-      <g transform="rotate(-32 11.5 12)">
-        <path d="M11 3.5h2" />
-        <path d="M12 3.5v3.5" />
-        <path d="M9.5 7h5" />
-        <path d="M9.5 7v11" />
-        <path d="M14.5 7v11" />
-        <path d="M9.5 18h5" />
-        <path d="M12 18v4" />
-      </g>
+      <image
+        href="/images/icons/mag-fillet-weld.png"
+        width="24"
+        height="24"
+        preserveAspectRatio="xMidYMid meet"
+      />
     </svg>
   );
 }
@@ -79,15 +71,13 @@ export function IconServiceImplementation({
       {...p}
     >
       {title ? <title>{title}</title> : null}
-      <path d="M5 3.5h2" />
-      <path d="M6 3.5v2" />
-      <path d="M4 5.5h4" />
-      <path d="M4 5.5v7" />
-      <path d="M8 5.5v7" />
-      <path d="M4 12.5h4" />
-      <circle cx="18" cy="8" r="3" />
-      <circle cx="12" cy="16" r="2.5" />
-      <path d="M8 9.5 10.5 14M16.5 9.5 13.5 14M8 16h8" />
+
+      <path d="M2 5h3" />
+      <path d="M2 5h3 M2 5L1.5 15 M5 5l0.5 10 M1.5 15h4" />
+
+      <circle cx="19" cy="9" r="4" />
+      <circle cx="12" cy="16" r="3" />
+      <path d="M6 12 10 15M16.5 12 15 14M8 16h8" />
     </svg>
   );
 }
