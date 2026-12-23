@@ -1,3 +1,7 @@
 from django.urls import path
 
-urlpatterns: list = []
+from .views import UploadView
+
+urlpatterns = [
+    path("upload/", UploadView.as_view(), name="media-upload"),
+]

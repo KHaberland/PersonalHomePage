@@ -17,4 +17,14 @@ describe('htmlToPlainText', () => {
       'Line one Line two'
     );
   });
+
+  it('keeps thickness comparison signs that look like broken HTML tags', () => {
+    expect(
+      htmlToPlainText(
+        '<p>Select: < 10 (5) mm — less than 10(5) mm; > 10 (5) mm - more than 10 (5) mm</p>'
+      )
+    ).toBe(
+      'Select: < 10 (5) mm — less than 10(5) mm; > 10 (5) mm - more than 10 (5) mm'
+    );
+  });
 });

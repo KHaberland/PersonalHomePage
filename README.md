@@ -93,3 +93,23 @@ npm run dev
 ```
 
 Админка: http://localhost:8000/admin/
+
+## Production-запуск backend
+
+Перед стартом задайте в `.env` боевые значения (`DEBUG=False`, `SECRET_KEY`,
+`ALLOWED_HOSTS`, `DATABASE_URL`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`).
+Секреты в git не кладите.
+
+```powershell
+Set-Location backend
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+python start_production.py
+```
+
+`start_production.py` на Linux запускает Gunicorn, на Windows — Waitress.
+Статика админки раздаётся через WhiteNoise после `collectstatic`.
+Загруженные файлы из `backend/media/` при `DEBUG=False` отдаёт Django.
+Команда слушает `0.0.0.0:8000`; адрес можно сменить переменной `GUNICORN_BIND`.
