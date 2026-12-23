@@ -4,6 +4,11 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: [
+    'olegsuvorov.com',
+    'www.olegsuvorov.com',
+    'api.olegsuvorov.com',
+  ],
   images: {
     remotePatterns: [
       {
@@ -16,6 +21,26 @@ const nextConfig: NextConfig = {
         hostname: 'localhost',
         pathname: '/**',
       },
+      {
+        protocol: 'http',
+        hostname: '127.0.0.1',
+        pathname: '/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'api.olegsuvorov.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'api.olegsuvorov.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'olegsuvorov.com',
+        pathname: '/**',
+      },
     ],
   },
   async redirects() {
@@ -23,6 +48,11 @@ const nextConfig: NextConfig = {
       {
         source: '/:locale(en|ru|lv)/privacy-policy',
         destination: '/:locale/privacy',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|ru|lv)/tools/heat-input',
+        destination: '/:locale/tools',
         permanent: true,
       },
     ];

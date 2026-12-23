@@ -39,6 +39,10 @@ export type ShieldingGasWizardText = {
   stepThickness: string;
   stepGas: string;
   stepResult: string;
+  stepMaterialHint: string;
+  stepProcessHint: string;
+  stepThicknessHint: string;
+  stepGasHint: string;
   scoreNote: string;
 };
 
@@ -121,6 +125,29 @@ const SHIELDING_GAS_WIZARD_SPECS: WizardFieldSpec[] = [
     fallback: 'Result',
   },
   {
+    cmsKey: 'stepMaterialHint',
+    textKey: 'shieldingGas.wizard.stepMaterialHint',
+    fallback:
+      'Select the base metal composition: Fe steel — carbon steel; Cr-Ni steel — corrosion-resistant (austenitic stainless) steel; Al alloy — aluminium and aluminium alloys.',
+  },
+  {
+    cmsKey: 'stepProcessHint',
+    textKey: 'shieldingGas.wizard.stepProcessHint',
+    fallback:
+      'Select the welding process: MAG — welding with mechanical wire feed in active shielding gases; MIG — welding with mechanical wire feed in inert shielding gases; TIG — welding with a non-consumable tungsten electrode in inert shielding gases.',
+  },
+  {
+    cmsKey: 'stepThicknessHint',
+    textKey: 'shieldingGas.wizard.stepThicknessHint',
+    fallback:
+      'Select the thickness of the material to be welded: < 10 (5) mm — less than 10(5) mm; > 10 (5) mm - more than 10 (5) mm',
+  },
+  {
+    cmsKey: 'stepGasHint',
+    textKey: 'shieldingGas.wizard.stepGasHint',
+    fallback: 'Select a suitable shielding gas.',
+  },
+  {
     cmsKey: 'scoreNote',
     textKey: 'shieldingGas.wizard.scoreNote',
     fallback:
@@ -148,15 +175,6 @@ const COMMON_KEYS = [
 ] as const;
 
 const FIELD_SPECS: Record<CalculatorSlug, CalculatorFieldSpec[]> = {
-  'heat-input': [
-    { cmsKey: 'voltage_label', textKey: 'heatInput.voltage' },
-    { cmsKey: 'voltage_hint', textKey: 'heatInput.hints.voltage' },
-    { cmsKey: 'current_label', textKey: 'heatInput.current' },
-    { cmsKey: 'current_hint', textKey: 'heatInput.hints.current' },
-    { cmsKey: 'travelSpeed_label', textKey: 'heatInput.travelSpeed' },
-    { cmsKey: 'travelSpeed_hint', textKey: 'heatInput.hints.travelSpeed' },
-    { cmsKey: 'result_label', textKey: 'heatInput.result' },
-  ],
   'gas-flow': [
     { cmsKey: 'flowRate_label', textKey: 'gasFlow.flowRate' },
     { cmsKey: 'flowRate_hint', textKey: 'gasFlow.hints.flowRate' },
@@ -168,97 +186,6 @@ const FIELD_SPECS: Record<CalculatorSlug, CalculatorFieldSpec[]> = {
     { cmsKey: 'cylinderDuration_label', textKey: 'gasFlow.cylinderDuration' },
   ],
   'shielding-gas': [],
-  'gas-cutting': [
-    { cmsKey: 'plateThickness_label', textKey: 'gasCutting.plateThickness' },
-    {
-      cmsKey: 'plateThickness_hint',
-      textKey: 'gasCutting.hints.plateThickness',
-    },
-    { cmsKey: 'gasType_label', textKey: 'gasCutting.gasType' },
-    { cmsKey: 'gasType_hint', textKey: 'gasCutting.hints.gasType' },
-    { cmsKey: 'cuttingSpeed_label', textKey: 'gasCutting.cuttingSpeed' },
-    { cmsKey: 'cuttingSpeed_hint', textKey: 'gasCutting.hints.cuttingSpeed' },
-    {
-      cmsKey: 'cuttingSpeedPlaceholder_label',
-      textKey: 'gasCutting.cuttingSpeedPlaceholder',
-    },
-    { cmsKey: 'o2Pressure_label', textKey: 'gasCutting.o2Pressure' },
-    { cmsKey: 'fuelFlow_label', textKey: 'gasCutting.fuelFlow' },
-    {
-      cmsKey: 'acetylene_option',
-      textKey: 'gasCutting.options.acetylene',
-      fallback: 'Acetylene',
-    },
-    {
-      cmsKey: 'propane_option',
-      textKey: 'gasCutting.options.propane',
-      fallback: 'Propane',
-    },
-  ],
-  'welding-cost': [
-    { cmsKey: 'wirePrice_label', textKey: 'weldingCost.wirePrice' },
-    { cmsKey: 'wirePrice_hint', textKey: 'weldingCost.hints.wirePrice' },
-    { cmsKey: 'gasPrice_label', textKey: 'weldingCost.gasPrice' },
-    { cmsKey: 'gasPrice_hint', textKey: 'weldingCost.hints.gasPrice' },
-    { cmsKey: 'cylinderVolume_label', textKey: 'weldingCost.cylinderVolume' },
-    {
-      cmsKey: 'cylinderVolume_hint',
-      textKey: 'weldingCost.hints.cylinderVolume',
-    },
-    { cmsKey: 'depositionRate_label', textKey: 'weldingCost.depositionRate' },
-    {
-      cmsKey: 'depositionRate_hint',
-      textKey: 'weldingCost.hints.depositionRate',
-    },
-    { cmsKey: 'weldingTime_label', textKey: 'weldingCost.weldingTime' },
-    { cmsKey: 'weldingTime_hint', textKey: 'weldingCost.hints.weldingTime' },
-    { cmsKey: 'wireConsumption_label', textKey: 'weldingCost.wireConsumption' },
-    { cmsKey: 'gasConsumption_label', textKey: 'weldingCost.gasConsumption' },
-    { cmsKey: 'cylindersUsed_label', textKey: 'weldingCost.cylindersUsed' },
-    { cmsKey: 'wireCost_label', textKey: 'weldingCost.wireCost' },
-    { cmsKey: 'gasCost_label', textKey: 'weldingCost.gasCost' },
-    { cmsKey: 'totalCost_label', textKey: 'weldingCost.totalCost' },
-  ],
-  'welding-parameters': [
-    {
-      cmsKey: 'plateThickness_label',
-      textKey: 'weldingParameters.plateThickness',
-    },
-    {
-      cmsKey: 'plateThickness_hint',
-      textKey: 'weldingParameters.hints.plateThickness',
-    },
-    { cmsKey: 'jointType_label', textKey: 'weldingParameters.jointType' },
-    { cmsKey: 'jointType_hint', textKey: 'weldingParameters.hints.jointType' },
-    { cmsKey: 'wireDiameter_label', textKey: 'weldingParameters.wireDiameter' },
-    {
-      cmsKey: 'wireDiameter_hint',
-      textKey: 'weldingParameters.hints.wireDiameter',
-    },
-    { cmsKey: 'current_label', textKey: 'weldingParameters.current' },
-    { cmsKey: 'voltage_label', textKey: 'weldingParameters.voltage' },
-    { cmsKey: 'travelSpeed_label', textKey: 'weldingParameters.travelSpeed' },
-    {
-      cmsKey: 'butt_option',
-      textKey: 'weldingParameters.options.butt',
-      fallback: 'Butt',
-    },
-    {
-      cmsKey: 'fillet_option',
-      textKey: 'weldingParameters.options.fillet',
-      fallback: 'Fillet',
-    },
-    {
-      cmsKey: 'lap_option',
-      textKey: 'weldingParameters.options.lap',
-      fallback: 'Lap',
-    },
-    {
-      cmsKey: 'corner_option',
-      textKey: 'weldingParameters.options.corner',
-      fallback: 'Corner',
-    },
-  ],
 };
 
 function readCms(

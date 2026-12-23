@@ -10,6 +10,7 @@ import {
   IconServiceTraining,
 } from '@/components/icons';
 import { getSolutionsEditMap } from '@/lib/api';
+import type { SolutionsEditMap } from '@/lib/api-types';
 import { getCmsPage } from '@/lib/cms-content';
 import { cmsText } from '@/lib/cms-page-text';
 import { createPageMetadata } from '@/lib/metadata';
@@ -92,7 +93,7 @@ export default async function SolutionsPage({ params }: Props) {
   setRequestLocale(locale);
   const [content, editMap] = await Promise.all([
     getCmsPage('solutions', locale),
-    getSolutionsEditMap().catch(() => ({ sections: {} })),
+    getSolutionsEditMap().catch((): SolutionsEditMap => ({ sections: {} })),
   ]);
   const solutionText = (section: string, key: string) =>
     content[section]?.[key] || '';
