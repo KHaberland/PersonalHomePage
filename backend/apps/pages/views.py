@@ -198,7 +198,7 @@ class CmsAdminLinkView(APIView):
             )
         else:
             qs = urlencode({"page__exact": page, "block__exact": block, "q": key})
-            url = request.build_absolute_uri(f"/admin/pages/sitetextblock/?{qs}")
+            url = request.build_absolute_uri(f"/manage/pages/sitetextblock/?{qs}")
 
         return Response({"url": url})
 

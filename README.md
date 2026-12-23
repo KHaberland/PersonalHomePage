@@ -92,7 +92,9 @@ Set-Location frontend
 npm run dev
 ```
 
-Админка: http://localhost:8000/admin/
+Админка: http://localhost:8000/manage/
+С адреса сайта: http://localhost:3000/manage/
+После переноса на хост: https://olegsuvorov.com/manage
 
 ## Production-запуск backend
 

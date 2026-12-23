@@ -31,7 +31,7 @@ export function buildAdminChangelistUrl(
     q: key,
   });
 
-  return `${getAdminBaseUrl()}/admin/pages/sitetextblock/?${params.toString()}`;
+  return `${getAdminBaseUrl()}/manage/pages/sitetextblock/?${params.toString()}`;
 }
 
 /** Changelist for About, Book, etc. (see backend/apps/pages/cms_edit_targets.py). */
@@ -40,14 +40,14 @@ export function buildAdminModelUrl(
   objectId?: number
 ): string | null {
   const paths: Record<string, string> = {
-    about: '/admin/pages/about/',
-    aboutmain: '/admin/pages/aboutmain/',
-    book: '/admin/pages/book/',
-    contact: '/admin/pages/contact/',
-    experience: '/admin/pages/experience/',
-    post: '/admin/blog/post/',
-    solutionsection: '/admin/pages/solutionsection/',
-    solutioncolumngroup: '/admin/pages/solutioncolumngroup/',
+    about: '/manage/pages/about/',
+    aboutmain: '/manage/pages/aboutmain/',
+    book: '/manage/pages/book/',
+    contact: '/manage/pages/contact/',
+    experience: '/manage/pages/experience/',
+    post: '/manage/blog/post/',
+    solutionsection: '/manage/pages/solutionsection/',
+    solutioncolumngroup: '/manage/pages/solutioncolumngroup/',
   };
 
   const path = paths[modelKey];

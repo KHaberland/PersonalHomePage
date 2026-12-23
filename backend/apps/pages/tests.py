@@ -79,7 +79,7 @@ class CmsAdminLinkViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(
-            f"/admin/pages/sitetextblock/{block.pk}/change/",
+            f"/manage/pages/sitetextblock/{block.pk}/change/",
             response.json()["url"],
         )
 
@@ -92,7 +92,7 @@ class CmsAdminLinkViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         url = response.json()["url"]
-        self.assertIn("/admin/pages/sitetextblock/", url)
+        self.assertIn("/manage/pages/sitetextblock/", url)
         self.assertIn("page__exact=home", url)
 
     @override_settings(DEBUG=False)
@@ -631,3 +631,21 @@ class SiteTextBlockAdminDeprecatedTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Solutions hero")
+
+
+class AdminUrlPathTests(TestCase):
+    def test_manage_login_page_is_available(self):
+        response = self.client.get("/manage/login/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "csrfmiddlewaretoken")
+
+    def test_legacy_admin_login_page_is_gone(self):
+        response = self.client.get("/admin/login/")
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_legacy_admin_root_is_gone(self):
+        response = self.client.get("/admin/")
+
+        self.assertEqual(response.status_code, 404)

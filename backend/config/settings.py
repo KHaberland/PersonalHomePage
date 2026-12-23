@@ -218,11 +218,15 @@ CKEDITOR_5_CONFIGS = {
 # Custom User model
 AUTH_USER_MODEL = "users.User"
 
-# Вход в /admin/ и по username, и по email (первое поле формы)
+# Вход в /manage/ и по username, и по email (первое поле формы)
 AUTHENTICATION_BACKENDS = [
     "apps.users.backends.EmailOrUsernameModelBackend",
     "django.contrib.auth.backends.ModelBackend",
 ]
+LOGIN_URL = "/manage/login/"
+LOGIN_REDIRECT_URL = "/manage/"
+# Админка может открываться с домена сайта через прокси Next.js / nginx
+USE_X_FORWARDED_HOST = True
 
 # CORS
 CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(

@@ -18,7 +18,7 @@ describe('cms-edit', () => {
     expect(
       buildAdminChangelistUrl('home', 'entry_paths', 'entryPathsTitle')
     ).toBe(
-      'http://localhost:8000/admin/pages/sitetextblock/?page__exact=home&block__exact=entry_paths&q=entryPathsTitle'
+      'http://localhost:8000/manage/pages/sitetextblock/?page__exact=home&block__exact=entry_paths&q=entryPathsTitle'
     );
   });
 
@@ -38,33 +38,33 @@ describe('cms-edit', () => {
   it('buildAdminModelUrl returns changelist for About model', () => {
     vi.stubEnv('NEXT_PUBLIC_ADMIN_URL', 'http://localhost:8000');
     expect(buildAdminModelUrl('about')).toBe(
-      'http://localhost:8000/admin/pages/about/'
+      'http://localhost:8000/manage/pages/about/'
     );
   });
 
   it('buildAdminModelUrl returns changelist for Solutions CMS models', () => {
     vi.stubEnv('NEXT_PUBLIC_ADMIN_URL', 'http://localhost:8000');
     expect(buildAdminModelUrl('solutionsection')).toBe(
-      'http://localhost:8000/admin/pages/solutionsection/'
+      'http://localhost:8000/manage/pages/solutionsection/'
     );
     expect(buildAdminModelUrl('solutioncolumngroup')).toBe(
-      'http://localhost:8000/admin/pages/solutioncolumngroup/'
+      'http://localhost:8000/manage/pages/solutioncolumngroup/'
     );
   });
 
   it('buildAdminModelUrl returns change URL when objectId is set', () => {
     vi.stubEnv('NEXT_PUBLIC_ADMIN_URL', 'http://localhost:8000');
     expect(buildAdminModelUrl('experience', 42)).toBe(
-      'http://localhost:8000/admin/pages/experience/42/change/'
+      'http://localhost:8000/manage/pages/experience/42/change/'
     );
     expect(buildAdminModelUrl('post', 7)).toBe(
-      'http://localhost:8000/admin/blog/post/7/change/'
+      'http://localhost:8000/manage/blog/post/7/change/'
     );
     expect(buildAdminModelUrl('solutionsection', 3)).toBe(
-      'http://localhost:8000/admin/pages/solutionsection/3/change/'
+      'http://localhost:8000/manage/pages/solutionsection/3/change/'
     );
     expect(buildAdminModelUrl('solutioncolumngroup', 12)).toBe(
-      'http://localhost:8000/admin/pages/solutioncolumngroup/12/change/'
+      'http://localhost:8000/manage/pages/solutioncolumngroup/12/change/'
     );
   });
 
