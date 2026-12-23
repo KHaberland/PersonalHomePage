@@ -9,5 +9,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|trpc|_next|_vercel|.*\\..*).*)'],
+  matcher: [
+    '/((?!api|trpc|_next|_vercel|manage|admin|ckeditor5|media|static|.*\\..*).*)',
+  ],
 };

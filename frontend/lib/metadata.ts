@@ -85,7 +85,7 @@ export async function createPageMetadata(
   });
 
   return {
-    title,
+    title: title.includes(SITE_NAME) ? { absolute: title } : title,
     description,
     alternates: {
       canonical: getCanonicalUrl(path, locale),

@@ -1,6 +1,7 @@
 import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
 import './globals.css';
+import { SuppressExtensionErrors } from '@/components/SuppressExtensionErrors';
 import { getBaseUrl, SITE_NAME } from '@/lib/seo';
 
 const inter = Inter({
@@ -36,6 +37,7 @@ export default function RootLayout({
       <body
         className={`${inter.className} antialiased bg-background text-foreground min-h-screen`}
       >
+        <SuppressExtensionErrors />
         {children}
       </body>
     </html>

@@ -22,11 +22,7 @@ export function generateStaticParams() {
 
 const fallbackTools: { name: string; slug: string }[] = [
   { name: 'Shielding Gas Calculator', slug: 'shielding-gas' },
-  { name: 'Heat Input Calculator', slug: 'heat-input' },
   { name: 'Gas Flow Calculator', slug: 'gas-flow' },
-  { name: 'Gas Cutting Calculator', slug: 'gas-cutting' },
-  { name: 'Welding Cost Calculator', slug: 'welding-cost' },
-  { name: 'Welding Parameters Calculator', slug: 'welding-parameters' },
 ];
 
 type Props = {

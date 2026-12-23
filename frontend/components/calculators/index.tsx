@@ -1,11 +1,4 @@
-export const CALCULATOR_SLUGS = [
-  'heat-input',
-  'gas-flow',
-  'shielding-gas',
-  'gas-cutting',
-  'welding-cost',
-  'welding-parameters',
-] as const;
+export const CALCULATOR_SLUGS = ['gas-flow', 'shielding-gas'] as const;
 
 export type CalculatorSlug = (typeof CALCULATOR_SLUGS)[number];
 

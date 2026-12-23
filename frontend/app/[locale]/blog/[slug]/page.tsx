@@ -14,6 +14,7 @@ import type {
   PostListItem,
 } from '@/lib/api-types';
 import { getCmsPage } from '@/lib/cms-content';
+import { absolutizeMediaUrlsInHtml } from '@/lib/media-url';
 import { createArticleMetadata } from '@/lib/metadata';
 import { getBaseUrl, getCanonicalUrl } from '@/lib/seo';
 
@@ -198,7 +199,9 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Контент */}
       <div
         className="blog-content"
-        dangerouslySetInnerHTML={{ __html: post.content || '' }}
+        dangerouslySetInnerHTML={{
+          __html: absolutizeMediaUrlsInHtml(post.content || ''),
+        }}
       />
 
       {/* Изображения из поста */}

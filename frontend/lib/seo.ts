@@ -154,14 +154,15 @@ export function getOpenGraphMetadata(params: MetadataParams) {
     type,
     locale: locale === 'en' ? 'en_US' : locale === 'ru' ? 'ru_RU' : 'lv_LV',
   };
-  if (image) {
-    og.images = [
-      {
-        url: image.startsWith('http') ? image : `${getBaseUrl()}${image}`,
-        alt: imageAlt ?? title,
-      },
-    ];
-  }
+  const resolvedImage = image || '/images/photos/main_portrait.jpg';
+  og.images = [
+    {
+      url: resolvedImage.startsWith('http')
+        ? resolvedImage
+        : `${getBaseUrl()}${resolvedImage}`,
+      alt: imageAlt ?? title,
+    },
+  ];
   if (type === 'article' && publishedTime) og.publishedTime = publishedTime;
   if (type === 'article' && modifiedTime) og.modifiedTime = modifiedTime;
   if (type === 'article' && author) og.authors = [author];
@@ -176,10 +177,11 @@ export function getOpenGraphMetadata(params: MetadataParams) {
     title,
     description,
   };
-  if (image)
-    twitter.images = [
-      image.startsWith('http') ? image : `${getBaseUrl()}${image}`,
-    ];
+  twitter.images = [
+    resolvedImage.startsWith('http')
+      ? resolvedImage
+      : `${getBaseUrl()}${resolvedImage}`,
+  ];
 
   return { openGraph: og, twitter };
 }
