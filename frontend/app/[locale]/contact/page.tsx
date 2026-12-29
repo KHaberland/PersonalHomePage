@@ -30,9 +30,10 @@ export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [content, contact] = await Promise.all([
+  const [content, contact, commonContent] = await Promise.all([
     getCmsPage('contact', locale),
     getContact().catch(() => null),
+    getCmsPage('common', locale),
   ]);
 
   const contactText = (section: string, key: string) =>
@@ -47,20 +48,25 @@ export default async function ContactPage({ params }: Props) {
     formName: contactCms('form', 'formName'),
     formEmail: contactCms('form', 'formEmail'),
     formRequestType: contactCms('form', 'formRequestType'),
-    formRequestTypePlaceholder: contactCms(
+    // option text must be plain strings (CmsText spans break <option>)
+    formRequestTypePlaceholder: contactText(
       'form',
       'formRequestTypePlaceholder'
     ),
-    requestTypeDefects: contactCms('request_types', 'requestTypeDefects'),
-    requestTypeProcess: contactCms('request_types', 'requestTypeProcess'),
-    requestTypeTraining: contactCms('request_types', 'requestTypeTraining'),
-    requestTypeCooperation: contactCms(
+    requestTypeDefects: contactText('request_types', 'requestTypeDefects'),
+    requestTypeProcess: contactText('request_types', 'requestTypeProcess'),
+    requestTypeTraining: contactText('request_types', 'requestTypeTraining'),
+    requestTypeCooperation: contactText(
       'request_types',
       'requestTypeCooperation'
     ),
-    requestTypeCommercial: contactCms('request_types', 'requestTypeCommercial'),
+    requestTypeCommercial: contactText(
+      'request_types',
+      'requestTypeCommercial'
+    ),
     formMessage: contactCms('form', 'formMessage'),
     formHint: contactCms('form', 'formHint'),
+    privacyLinkLabel: commonContent.nav?.privacyNav || '',
     formSuccess: contactText('form', 'formSuccess'),
     requestConsultation: contactCms('form', 'requestConsultation'),
   };

@@ -1,13 +1,18 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { BlogNewsletterBlock } from '@/components/blog/BlogNewsletterBlock';
 import { BlogNewsletterConfirmedBanner } from '@/components/blog/BlogNewsletterConfirmedBanner';
+import { CmsModelText } from '@/components/cms/CmsModelText';
 import { Section } from '@/components/Section';
 import { getCategories, getPosts, getTags } from '@/lib/api';
 import type { Category, Lang, PostListItem } from '@/lib/api-types';
 import { getCmsPage } from '@/lib/cms-content';
+import { cmsText } from '@/lib/cms-page-text';
 import { createPageMetadata } from '@/lib/metadata';
+
+const CMS_PAGE = 'blog';
 
 function getCategoryName(category: Category, lang: Lang): string {
   if (lang === 'ru') return category.name_ru;
@@ -102,6 +107,9 @@ export default async function BlogPage({ params, searchParams }: Props) {
     ]);
 
   const blogText = (key: string) => content.ui?.[key] || '';
+  const blogCms = (key: string) => cmsText(CMS_PAGE, 'ui', key, blogText(key));
+  const newsletterCms = (key: string) =>
+    cmsText(CMS_PAGE, 'newsletter', key, content.newsletter?.[key] || '');
   const posts = postsResponse.results;
   const totalCount = postsResponse.count;
   const hasNext = !!postsResponse.next;
@@ -117,14 +125,15 @@ export default async function BlogPage({ params, searchParams }: Props) {
   const newsletterTitle = content.newsletter?.title || '';
   const newsletterLabels = newsletterTitle
     ? {
-        title: newsletterTitle,
-        lead: content.newsletter?.lead || '',
-        emailLabel: content.newsletter?.emailLabel || '',
+        title: newsletterCms('title'),
+        lead: newsletterCms('lead'),
+        emailLabel: newsletterCms('emailLabel'),
         nameLabel: '',
-        submit: content.newsletter?.submit || '',
+        submit: newsletterCms('submit'),
         success: content.newsletter?.success || '',
-        privacyNote: content.newsletter?.privacyNote || '',
+        privacyNote: newsletterCms('privacyNote'),
         privacyLinkLabel: commonContent.nav?.privacyNav || '',
+        consentLabel: newsletterCms('consentLabel'),
       }
     : null;
 
@@ -133,10 +142,10 @@ export default async function BlogPage({ params, searchParams }: Props) {
       {showNewsletterConfirmed && newsletterConfirmedBanner && (
         <BlogNewsletterConfirmedBanner message={newsletterConfirmedBanner} />
       )}
-      <h1 className="heading-1 mb-4 text-accent-orange">{blogText('title')}</h1>
-      <p className="lead mb-3">{blogText('description')}</p>
+      <h1 className="heading-1 mb-4 text-accent-orange">{blogCms('title')}</h1>
+      <p className="lead mb-3">{blogCms('description')}</p>
       <p className="caption mb-8">
-        {blogText('knowledgeCrossLink')}{' '}
+        {blogCms('knowledgeCrossLink')}{' '}
         <Link
           href="/knowledge"
           className="link-accent font-medium hover:underline"
@@ -147,7 +156,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
 
       {/* Фильтр по категориям */}
       <p className="caption mb-2 font-medium uppercase tracking-wide">
-        {blogText('filterByCategory')}
+        {blogCms('filterByCategory')}
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <Link
@@ -158,7 +167,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
               : 'card text-foreground/80 hover:border-accent-orange'
           }`}
         >
-          {blogText('allCategories')}
+          {blogCms('allCategories')}
         </Link>
         {categories.map((cat) => (
           <Link
@@ -182,7 +191,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
       {tags.length > 0 ? (
         <>
           <p className="caption mb-2 font-medium uppercase tracking-wide">
-            {blogText('filterByTag')}
+            {blogCms('filterByTag')}
           </p>
           <div className="mb-8 flex flex-wrap gap-2">
             <Link
@@ -195,7 +204,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                   : 'card text-foreground/80 hover:border-accent-orange'
               }`}
             >
-              {blogText('allTags')}
+              {blogCms('allTags')}
             </Link>
             {tags.map((tag) => (
               <Link
@@ -227,7 +236,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                 post={post}
                 locale={locale}
                 lang={lang}
-                readMoreLabel={blogText('readMore')}
+                readMoreLabel={blogCms('readMore')}
                 getCategoryName={getCategoryName}
                 getImageSrc={getImageSrc}
               />
@@ -249,11 +258,16 @@ export default async function BlogPage({ params, searchParams }: Props) {
                   })}
                   className="card px-4 py-2 text-sm text-foreground hover:border-accent-orange"
                 >
-                  ← {blogText('previous')}
+                  ← {blogCms('previous')}
                 </Link>
               )}
               <span className="px-4 py-2 text-sm text-foreground/60">
-                {formatPageOf(content.ui?.pageOf || '', pageNum, totalPages)}
+                {cmsText(
+                  CMS_PAGE,
+                  'ui',
+                  'pageOf',
+                  formatPageOf(content.ui?.pageOf || '', pageNum, totalPages)
+                )}
               </span>
               {hasNext && (
                 <Link
@@ -264,7 +278,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                   })}
                   className="card px-4 py-2 text-sm text-foreground hover:border-accent-orange"
                 >
-                  {blogText('next')} →
+                  {blogCms('next')} →
                 </Link>
               )}
             </nav>
@@ -272,7 +286,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
         </>
       ) : (
         <div className="card px-6 py-12 text-center text-muted">
-          {blogText('noArticles')}
+          {blogCms('noArticles')}
         </div>
       )}
 
@@ -300,7 +314,7 @@ function BlogCard({
   post: PostListItem;
   locale: string;
   lang: Lang;
-  readMoreLabel: string;
+  readMoreLabel: ReactNode;
   getCategoryName: (c: Category, l: Lang) => string;
   getImageSrc: (url: string | null) => string;
 }) {
@@ -323,13 +337,15 @@ function BlogCard({
         </div>
       )}
       <div className="p-4">
-        <h2 className="heading-3 text-foreground group-hover:text-accent-orange">
-          {post.title}
-        </h2>
-        <div
-          className="mt-1 line-clamp-2 text-sm text-foreground/80 [&_p]:inline [&_p]:m-0"
-          dangerouslySetInnerHTML={{ __html: post.excerpt || '' }}
-        />
+        <CmsModelText model="post" field="title" objectId={post.id}>
+          <h2 className="heading-3 text-foreground group-hover:text-accent-orange">
+            {post.title}
+          </h2>
+          <div
+            className="mt-1 line-clamp-2 text-sm text-foreground/80 [&_p]:inline [&_p]:m-0"
+            dangerouslySetInnerHTML={{ __html: post.excerpt || '' }}
+          />
+        </CmsModelText>
         <p className="caption mt-2">
           {post.published_at
             ? new Date(post.published_at).toLocaleDateString(locale)

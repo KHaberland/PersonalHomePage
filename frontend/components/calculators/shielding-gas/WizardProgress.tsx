@@ -7,7 +7,7 @@ export function WizardProgress({ currentStep, labels }: WizardProgressProps) {
   const progress = (currentStep / 5) * 100;
 
   return (
-    <div className="mb-8">
+    <div className="mb-3">
       <div
         className="sg-wizard-progress-track mb-4"
         role="progressbar"

@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { CalculatorField } from '@/components/calculators/CalculatorField';
 import {
@@ -11,14 +11,16 @@ import { ApiError, subscribeToNewsletter } from '@/lib/api';
 import type { Lang } from '@/lib/api-types';
 
 export type BlogNewsletterLabels = {
-  title: string;
-  lead: string;
-  emailLabel: string;
-  nameLabel: string;
-  submit: string;
+  title: ReactNode;
+  lead: ReactNode;
+  emailLabel: ReactNode;
+  nameLabel: ReactNode;
+  submit: ReactNode;
+  /** Plain fallback for API/local success state (not CMS-wrapped). */
   success: string;
-  privacyNote: string;
-  privacyLinkLabel?: string;
+  privacyNote: ReactNode;
+  privacyLinkLabel?: ReactNode;
+  consentLabel: ReactNode;
 };
 
 type Props = {
@@ -38,6 +40,7 @@ export function BlogNewsletterBlock({
 }: Props) {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
+  const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
@@ -46,6 +49,8 @@ export function BlogNewsletterBlock({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!consent) return;
+
     setSubmitting(true);
     setError(null);
 
@@ -56,6 +61,7 @@ export function BlogNewsletterBlock({
         locale: locale as Lang,
         article_slug: articleSlug,
         article_title: articleTitle,
+        consent: true,
         ...getLeadTrackingFields(honeypot),
       });
       setSuccessMessage(response.message || labels.success);
@@ -154,6 +160,25 @@ export function BlogNewsletterBlock({
               onChange={(e) => setHoneypot(e.target.value)}
             />
           </div>
+
+          {labels.consentLabel && (
+            <label
+              className={`flex cursor-pointer items-start gap-3 text-sm text-foreground ${
+                isCompact ? 'sm:basis-full' : ''
+              }`}
+            >
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0 rounded border border-border accent-[var(--accent-orange)]"
+                disabled={submitting}
+              />
+              <span>{labels.consentLabel}</span>
+            </label>
+          )}
 
           {labels.privacyNote && (
             <p className={`caption ${isCompact ? 'sm:basis-full' : ''}`}>

@@ -68,6 +68,22 @@ class ShieldingGasCatalogApiTests(TestCase):
         self.assertEqual(ar_name_ru, "сварочный Ar")
         self.assertEqual(ar_name_lv, "metināšanas Ar")
 
+        c18_en = en["gases"]["fe-steel"]["MAG"]["thick"][1]["name"]
+        c18_ru = ru["gases"]["fe-steel"]["MAG"]["thick"][1]["name"]
+        c18_lv = lv["gases"]["fe-steel"]["MAG"]["thick"][1]["name"]
+        self.assertEqual(c18_en, "Argon (82%), Carbon dioxide (18%)")
+        self.assertEqual(c18_ru, "Аргон (82%), Углекислый газ (18%)")
+        self.assertEqual(c18_lv, "Argons (82%), Oglekļa dioksīds (18%)")
+        self.assertEqual(
+            en["gases"]["fe-steel"]["MAG"]["thick"][1]["id"], "ferroline-c18"
+        )
+
+        self.assertEqual(en["materials"]["fe-steel"]["name"], "Fe steel")
+        self.assertEqual(ru["materials"]["fe-steel"]["name"], "Сталь Fe")
+        self.assertEqual(lv["materials"]["fe-steel"]["name"], "Fe tērauds")
+        self.assertEqual(ru["materials"]["cr-ni-steel"]["name"], "Сталь Cr-Ni")
+        self.assertEqual(lv["materials"]["al-alloys"]["name"], "Al sakausējums")
+
     def test_catalog_falls_back_to_english_for_unknown_lang(self):
         response = self.client.get(reverse("shielding-gas-catalog"), {"lang": "de"})
         fallback = self.client.get(reverse("shielding-gas-catalog"), {"lang": "en"})
@@ -113,6 +129,18 @@ class ShieldingGasCatalogApiTests(TestCase):
         self.assertNotIn("расход", shielding_ru["description"].lower())
         self.assertIn("maisījum", shielding_lv["description"].lower())
         self.assertNotIn("plūsmas", shielding_lv["description"].lower())
+
+    def test_gas_flow_calculator_metadata_is_localized(self):
+        ru = self.client.get(reverse("calculator-list"), {"lang": "ru"}).json()
+        lv = self.client.get(reverse("calculator-list"), {"lang": "lv"}).json()
+
+        gas_ru = next(item for item in ru["results"] if item["slug"] == "gas-flow")
+        gas_lv = next(item for item in lv["results"] if item["slug"] == "gas-flow")
+
+        self.assertEqual(gas_ru["name"], "Калькулятор расхода газа")
+        self.assertEqual(gas_lv["name"], "Gāzes plūsmas kalkulators")
+        self.assertIn("баллон", gas_ru["description"].lower())
+        self.assertIn("balon", gas_lv["description"].lower())
 
     def test_legacy_shielding_gas_calculate_endpoint_still_works(self):
         response = self.client.post(

@@ -3,11 +3,13 @@ import logging
 
 from django.conf import settings
 from django.db import transaction
+from django.utils import timezone
 
 from apps.blog.models import Post
 from apps.pages.models import SiteTextBlock
 
 from ..models import ArticleQuestion, ContactInquiry, LeadEvent, SubscriberReference
+from ..retention import CONSENT_TEXT_VERSION
 from .newsletter import (
     BrevoError,
     notify_article_question,
@@ -61,7 +63,15 @@ def _create_lead_event(event_type, email, locale, data, article_slug="", metadat
     )
 
 
-def _upsert_subscriber(email, locale, source, article_slug=""):
+def _upsert_subscriber(email, locale, source, article_slug="", page_path=""):
+    now = timezone.now()
+    consent_defaults = {
+        "consent_given_at": now,
+        "consent_locale": locale,
+        "consent_source": source,
+        "consent_text_version": CONSENT_TEXT_VERSION,
+        "consent_page_path": (page_path or "")[:512],
+    }
     subscriber, created = SubscriberReference.objects.get_or_create(
         email=email,
         defaults={
@@ -69,12 +79,14 @@ def _upsert_subscriber(email, locale, source, article_slug=""):
             "newsletter": True,
             "first_source": source,
             "first_article_slug": article_slug,
+            **consent_defaults,
         },
     )
     if not created:
         SubscriberReference.objects.filter(pk=subscriber.pk).update(
             locale=locale,
             newsletter=True,
+            **consent_defaults,
         )
         subscriber.refresh_from_db()
     return subscriber, created
@@ -147,9 +159,15 @@ def process_subscribe(data, ip_hash: str):
         locale,
         SubscriberReference.Source.BLOG_SUBSCRIBE,
         article_slug,
+        page_path=data.get("page_path", ""),
     )
 
-    metadata = {}
+    metadata = {
+        "consent": True,
+        "consent_text_version": CONSENT_TEXT_VERSION,
+        "consent_source": SubscriberReference.Source.BLOG_SUBSCRIBE,
+        "consent_locale": locale,
+    }
     name = (data.get("name") or "").strip()
     if name:
         metadata["name"] = name
@@ -178,7 +196,7 @@ def process_article_question(data, ip_hash: str):
     post = Post.objects.filter(slug=article_slug).first()
 
     question = ArticleQuestion.objects.create(
-        name=data["name"].strip(),
+        name=(data.get("name") or "").strip(),
         email=email,
         locale=locale,
         post=post,
@@ -205,6 +223,7 @@ def process_article_question(data, ip_hash: str):
             locale,
             SubscriberReference.Source.ARTICLE_QUESTION,
             article_slug,
+            page_path=data.get("page_path", ""),
         )
         _create_lead_event(
             LeadEvent.EventType.SUBSCRIBE,
@@ -212,7 +231,13 @@ def process_article_question(data, ip_hash: str):
             locale,
             data,
             article_slug=article_slug,
-            metadata={"source": "article_question"},
+            metadata={
+                "source": "article_question",
+                "consent": True,
+                "consent_text_version": CONSENT_TEXT_VERSION,
+                "consent_source": SubscriberReference.Source.ARTICLE_QUESTION,
+                "consent_locale": locale,
+            },
         )
 
     message = get_cms_success_message("article_question", "success", locale)
@@ -221,7 +246,7 @@ def process_article_question(data, ip_hash: str):
 
     if subscriber is not None:
         subscriber_pk = subscriber.pk
-        name = data["name"].strip()
+        name = (data.get("name") or "").strip()
         transaction.on_commit(
             lambda: _send_brevo_doi(
                 SubscriberReference.objects.get(pk=subscriber_pk),
@@ -258,7 +283,7 @@ def process_contact_inquiry(data, ip_hash: str):
     locale = data["locale"]
 
     inquiry = ContactInquiry.objects.create(
-        name=data["name"].strip(),
+        name=(data.get("name") or "").strip(),
         email=email,
         locale=locale,
         request_type=data["request_type"],

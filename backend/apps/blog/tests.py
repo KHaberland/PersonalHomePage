@@ -65,3 +65,16 @@ class BlogTranslationApiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         tag = response.json()["results"][0]
         self.assertEqual(tag["name"], "Shielding Gas")
+
+    def test_post_detail_absolutizes_media_urls_in_content(self):
+        self.post.content_en = '<p><img src="/media/ChatGPT Image.png" alt="demo"></p>'
+        self.post.save(update_fields=["content_en"])
+
+        response = self.client.get(
+            reverse("post-detail", kwargs={"slug": self.post.slug}),
+            {"lang": "en"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        content = response.json()["content"]
+        self.assertIn('src="http://testserver/media/ChatGPT Image.png"', content)

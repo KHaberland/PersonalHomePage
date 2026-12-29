@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 type FaqItem = {
   question: string;
   answer: string;
@@ -5,7 +7,7 @@ type FaqItem = {
 };
 
 type Props = {
-  title: string;
+  title: ReactNode;
   items: FaqItem[];
 };
 

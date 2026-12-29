@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { CalculatorField } from '@/components/calculators/CalculatorField';
 import {
@@ -11,15 +11,16 @@ import { ApiError, submitArticleQuestion } from '@/lib/api';
 import type { Lang } from '@/lib/api-types';
 
 export type BlogArticleQuestionLabels = {
-  title: string;
-  nameLabel: string;
-  emailLabel: string;
-  questionLabel: string;
-  subscribeLabel: string;
-  submit: string;
+  title: ReactNode;
+  nameLabel: ReactNode;
+  emailLabel: ReactNode;
+  questionLabel: ReactNode;
+  subscribeLabel: ReactNode;
+  submit: ReactNode;
+  /** Plain fallback for API/local success state (not CMS-wrapped). */
   success: string;
-  privacyNote: string;
-  privacyLinkLabel?: string;
+  privacyNote: ReactNode;
+  privacyLinkLabel?: ReactNode;
 };
 
 type Props = {
@@ -52,7 +53,7 @@ export function BlogArticleQuestionBlock({
 
     try {
       const response = await submitArticleQuestion({
-        name: name.trim(),
+        name: name.trim() || undefined,
         email: email.trim(),
         question: question.trim(),
         locale: locale as Lang,
@@ -94,7 +95,6 @@ export function BlogArticleQuestionBlock({
                 id={inputId}
                 name="name"
                 type="text"
-                required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="input-industrial w-full"

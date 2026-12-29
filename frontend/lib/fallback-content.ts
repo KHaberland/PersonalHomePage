@@ -6,11 +6,7 @@ import type { Calculator } from '@/lib/api-types';
 /** Порядок и slug совпадают с прежним статическим списком на /tools */
 export const FALLBACK_TOOLS_SPEC = [
   { slug: 'shielding-gas', key: 'shieldingGas' },
-  { slug: 'heat-input', key: 'heatInput' },
   { slug: 'gas-flow', key: 'gasFlow' },
-  { slug: 'gas-cutting', key: 'gasCutting' },
-  { slug: 'welding-cost', key: 'weldingCost' },
-  { slug: 'welding-parameters', key: 'weldingParameters' },
 ] as const;
 
 export function buildFallbackTools(

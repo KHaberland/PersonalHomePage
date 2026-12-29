@@ -5,6 +5,16 @@
 export type Lang = 'en' | 'ru' | 'lv';
 export type PageContent = Record<string, Record<string, string>>;
 
+export type SolutionsEditMap = {
+  sections: Record<
+    string,
+    {
+      sectionId: number;
+      columns: Record<string, number>;
+    }
+  >;
+};
+
 // Blog
 export interface Author {
   id: number;
@@ -83,12 +93,20 @@ export interface Experience {
   order: number;
 }
 
+export interface BookPageImage {
+  id: number;
+  image: string | null;
+  order: number;
+  alt: string;
+}
+
 export interface Book {
   id: number;
   title: string;
   description: string;
   year: number;
   cover_image: string | null;
+  pages?: BookPageImage[];
   updated_at: string;
 }
 
@@ -241,10 +259,11 @@ export interface LeadSubscribePayload extends LeadTrackingPayload {
   name?: string;
   article_slug?: string;
   article_title?: string;
+  consent: boolean;
 }
 
 export interface LeadArticleQuestionPayload extends LeadTrackingPayload {
-  name: string;
+  name?: string;
   email: string;
   question: string;
   article_slug: string;
@@ -267,7 +286,7 @@ export interface ArticleFaqResponse {
 }
 
 export interface LeadContactInquiryPayload extends LeadTrackingPayload {
-  name: string;
+  name?: string;
   email: string;
   request_type: ContactRequestType;
   message: string;

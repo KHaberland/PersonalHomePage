@@ -19,6 +19,7 @@ import type {
   Lang,
   PaginatedResponse,
   PageContent,
+  SolutionsEditMap,
   PostDetail,
   PostListItem,
   SEOMetadata,
@@ -60,23 +61,34 @@ async function fetchApi<T>(
     Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   }
 
-  const response = await fetch(url.toString(), {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...init.headers,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(url.toString(), {
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...init.headers,
+      },
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'API request failed';
+    throw new ApiError(message, 0);
+  }
+
+  let text = '';
+  try {
+    text = await response.text();
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'API response could not be read';
+    throw new ApiError(message, response.status);
+  }
+
+  const data = parseJsonBody(text);
 
   if (!response.ok) {
-    let data: unknown;
-    try {
-      const text = await response.text();
-      data = text ? JSON.parse(text) : undefined;
-    } catch {
-      data = undefined;
-    }
-    const payload = data as {
+    const payload = (data ?? {}) as {
       error?: string;
       detail?: string;
       errors?: Record<string, string[]>;
@@ -89,7 +101,23 @@ async function fetchApi<T>(
     throw new ApiError(errorMessage, response.status, data);
   }
 
-  return response.json();
+  if (data === undefined) {
+    throw new ApiError('Empty or invalid API response', response.status);
+  }
+
+  return data as T;
+}
+
+function parseJsonBody(text: string): unknown {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(trimmed) as unknown;
+  } catch {
+    return undefined;
+  }
 }
 
 // Blog
@@ -156,6 +184,10 @@ export async function getPageContent(
   });
 }
 
+export async function getSolutionsEditMap(): Promise<SolutionsEditMap> {
+  return fetchApi<SolutionsEditMap>('/content/solutions-edit-map/');
+}
+
 export async function getSeoMetadata(
   page: string,
   lang: Lang = 'en'
@@ -167,11 +199,8 @@ export async function getSeoMetadata(
         params: { lang },
       }
     );
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 404) {
-      return null;
-    }
-    throw error;
+  } catch {
+    return null;
   }
 }
 

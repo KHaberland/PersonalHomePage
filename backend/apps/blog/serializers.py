@@ -1,7 +1,8 @@
 from rest_framework import serializers
 
-from .models import Author, Category, Post, PostImage, Tag
+from apps.media.utils import absolutize_media_urls_in_html
 
+from .models import Author, Category, Post, PostImage, Tag
 
 ALLOWED_LANGUAGES = {"en", "ru", "lv"}
 
@@ -161,7 +162,8 @@ class PostDetailSerializer(serializers.ModelSerializer):
 
     def get_content(self, obj):
         lang = self.context.get("lang", "en")
-        return getattr(obj, f"content_{lang}", obj.content_en) or obj.content_en
+        html = getattr(obj, f"content_{lang}", obj.content_en) or obj.content_en
+        return absolutize_media_urls_in_html(html, self.context.get("request"))
 
     def get_excerpt(self, obj):
         lang = self.context.get("lang", "en")

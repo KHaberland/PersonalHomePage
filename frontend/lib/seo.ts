@@ -6,13 +6,11 @@ export const SITE_NAME = 'Oleg Suvorov | Welding Engineer';
 
 /** Базовый URL сайта (для sitemap, OG, canonical) */
 export function getBaseUrl(): string {
-  if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return 'http://localhost:3000';
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
+    'http://localhost:3000';
+  return raw.replace(/\/$/, '');
 }
 
 export type MetadataParams = {
@@ -46,9 +44,55 @@ type PersonJsonLdParams = {
 };
 
 function absoluteUrl(pathOrUrl: string): string {
-  return pathOrUrl.startsWith('http')
-    ? pathOrUrl
-    : `${getBaseUrl()}${pathOrUrl}`;
+  return toPublicAssetUrl(pathOrUrl);
+}
+
+/** Публичный URL картинки: локальный API/media заменяется на адрес сайта. */
+export function toPublicAssetUrl(pathOrUrl: string): string {
+  const trimmed = pathOrUrl.trim();
+  if (!trimmed) {
+    return `${getBaseUrl()}/images/photos/main_portrait.jpg`;
+  }
+
+  const mediaMatch = trimmed.match(/\/media\/[^?#]+/i);
+  if (mediaMatch && /^https?:\/\//i.test(trimmed)) {
+    return `${getBaseUrl()}${mediaMatch[0]}`;
+  }
+
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('data:')) {
+    return trimmed;
+  }
+
+  const path = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return `${getBaseUrl()}${path}`;
+}
+
+export function getLanguageAlternates(path: string): Record<string, string> {
+  return {
+    en: getCanonicalUrl(path, 'en'),
+    ru: getCanonicalUrl(path, 'ru'),
+    lv: getCanonicalUrl(path, 'lv'),
+    'x-default': getCanonicalUrl(path, 'en'),
+  };
+}
+
+const BRAND_MARKERS = [
+  SITE_NAME,
+  'Oleg Suvorov',
+  'Олег Суворов',
+  'Olegs Suvorovs',
+];
+
+export function resolveDocumentTitle(title: string):
+  | {
+      absolute: string;
+    }
+  | string {
+  const trimmed = title.trim();
+  if (BRAND_MARKERS.some((marker) => trimmed.includes(marker))) {
+    return { absolute: trimmed };
+  }
+  return trimmed;
 }
 
 export function createAboutJsonLd({
@@ -154,14 +198,15 @@ export function getOpenGraphMetadata(params: MetadataParams) {
     type,
     locale: locale === 'en' ? 'en_US' : locale === 'ru' ? 'ru_RU' : 'lv_LV',
   };
-  if (image) {
-    og.images = [
-      {
-        url: image.startsWith('http') ? image : `${getBaseUrl()}${image}`,
-        alt: imageAlt ?? title,
-      },
-    ];
-  }
+  const resolvedImage = toPublicAssetUrl(
+    image || '/images/photos/main_portrait.jpg'
+  );
+  og.images = [
+    {
+      url: resolvedImage,
+      alt: imageAlt ?? title,
+    },
+  ];
   if (type === 'article' && publishedTime) og.publishedTime = publishedTime;
   if (type === 'article' && modifiedTime) og.modifiedTime = modifiedTime;
   if (type === 'article' && author) og.authors = [author];
@@ -176,10 +221,7 @@ export function getOpenGraphMetadata(params: MetadataParams) {
     title,
     description,
   };
-  if (image)
-    twitter.images = [
-      image.startsWith('http') ? image : `${getBaseUrl()}${image}`,
-    ];
+  twitter.images = [resolvedImage];
 
   return { openGraph: og, twitter };
 }

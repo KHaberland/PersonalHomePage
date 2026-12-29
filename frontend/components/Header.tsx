@@ -34,11 +34,11 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-50 shrink-0 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <nav className="container-wide flex items-center px-4 py-4 md:px-6">
-        <div className="shrink-0">
+      <nav className="container-wide flex items-center gap-2 px-3 py-3 md:px-6 md:py-4">
+        <div className="min-w-0 shrink">
           <Link
             href="/"
-            className="block text-xl font-bold text-accent-orange transition-colors hover:text-accent-orange/90"
+            className="block truncate text-base font-bold text-accent-orange transition-colors hover:text-accent-orange/90 sm:text-xl"
           >
             {brandText('name')}
           </Link>
@@ -58,8 +58,11 @@ export function Header({
           <LanguageSwitcher ariaLabel={languageText('switcherAriaLabel')} />
         </div>
 
-        <div className="ml-auto flex items-center gap-3 md:hidden">
-          <LanguageSwitcher ariaLabel={languageText('switcherAriaLabel')} />
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 md:hidden">
+          <LanguageSwitcher
+            ariaLabel={languageText('switcherAriaLabel')}
+            compact
+          />
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

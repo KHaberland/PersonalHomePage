@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { BlogArticleFaqBlock } from '@/components/blog/BlogArticleFaqBlock';
 import { BlogArticleQuestionBlock } from '@/components/blog/BlogArticleQuestionBlock';
 import { BlogNewsletterBlock } from '@/components/blog/BlogNewsletterBlock';
+import { CmsModelText } from '@/components/cms/CmsModelText';
 import { Section } from '@/components/Section';
 import { getArticleFaq, getPost, getPosts } from '@/lib/api';
 import type {
@@ -14,8 +15,13 @@ import type {
   PostListItem,
 } from '@/lib/api-types';
 import { getCmsPage } from '@/lib/cms-content';
+import { cmsText } from '@/lib/cms-page-text';
+import { absolutizeMediaUrlsInHtml } from '@/lib/media-url';
+import { htmlToPlainText } from '@/lib/html-to-plain-text';
 import { createArticleMetadata } from '@/lib/metadata';
-import { getBaseUrl, getCanonicalUrl } from '@/lib/seo';
+import { getBaseUrl, getCanonicalUrl, toPublicAssetUrl } from '@/lib/seo';
+
+const CMS_PAGE = 'blog';
 
 function getCategoryName(category: Category, lang: Lang): string {
   if (lang === 'ru') return category.name_ru;
@@ -55,12 +61,12 @@ export async function generateMetadata({ params }: Props) {
   const post = await getPost(slug, lang).catch(() => null);
   if (!post) return {};
   const coverSrc = post.cover_image
-    ? getImageSrc(post.cover_image) || undefined
+    ? toPublicAssetUrl(getImageSrc(post.cover_image) || post.cover_image)
     : undefined;
   return createArticleMetadata({
     locale,
     title: post.title,
-    description: post.excerpt || post.title,
+    description: htmlToPlainText(post.excerpt || '') || post.title,
     path: `/blog/${slug}`,
     image: coverSrc,
     imageAlt: post.title,
@@ -87,6 +93,9 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const blogText = (key: string) => content.ui?.[key] || '';
+  const blogCms = (key: string) => cmsText(CMS_PAGE, 'ui', key, blogText(key));
+  const blockCms = (block: string, key: string) =>
+    cmsText(CMS_PAGE, block, key, cmsBlockText(content, block, key));
   const publisherName = commonContent.brand?.name || 'Oleg Suvorov';
 
   // JSON-LD для статьи
@@ -97,8 +106,8 @@ export default async function BlogPostPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    description: post.excerpt,
-    image: coverFullUrl,
+    description: htmlToPlainText(post.excerpt || '') || post.title,
+    image: coverFullUrl ? toPublicAssetUrl(coverFullUrl) : undefined,
     datePublished: post.published_at ?? post.created_at,
     dateModified: post.updated_at ?? post.published_at ?? post.created_at,
     author: post.author
@@ -153,7 +162,7 @@ export default async function BlogPostPage({ params }: Props) {
           href="/blog"
           className="link-accent mb-4 inline-block text-sm hover:underline"
         >
-          ← {blogText('backToBlog')}
+          ← {blogCms('backToBlog')}
         </IntlLink>
         {post.category && (
           <IntlLink
@@ -163,7 +172,9 @@ export default async function BlogPostPage({ params }: Props) {
             {getCategoryName(post.category, lang)}
           </IntlLink>
         )}
-        <h1 className="heading-1 mt-4 text-foreground">{post.title}</h1>
+        <CmsModelText model="post" field="title" objectId={post.id}>
+          <h1 className="heading-1 mt-4 text-foreground">{post.title}</h1>
+        </CmsModelText>
         <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted">
           {post.author && <span>{post.author.name}</span>}
           {(post.published_at || post.created_at) && (
@@ -196,10 +207,14 @@ export default async function BlogPostPage({ params }: Props) {
       )}
 
       {/* Контент */}
-      <div
-        className="blog-content"
-        dangerouslySetInnerHTML={{ __html: post.content || '' }}
-      />
+      <CmsModelText model="post" field="content" objectId={post.id}>
+        <div
+          className="blog-content"
+          dangerouslySetInnerHTML={{
+            __html: absolutizeMediaUrlsInHtml(post.content || ''),
+          }}
+        />
+      </CmsModelText>
 
       {/* Изображения из поста */}
       {post.images && post.images.length > 0 && (
@@ -247,7 +262,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {cmsBlockText(content, 'article_faq', 'title') && faqItems.length > 0 && (
         <BlogArticleFaqBlock
-          title={cmsBlockText(content, 'article_faq', 'title')}
+          title={blockCms('article_faq', 'title')}
           items={faqItems}
         />
       )}
@@ -258,14 +273,15 @@ export default async function BlogPostPage({ params }: Props) {
           articleSlug={post.slug}
           articleTitle={post.title}
           labels={{
-            title: cmsBlockText(content, 'newsletter', 'title'),
-            lead: cmsBlockText(content, 'newsletter', 'lead'),
-            emailLabel: cmsBlockText(content, 'newsletter', 'emailLabel'),
-            nameLabel: cmsBlockText(content, 'newsletter', 'nameLabel'),
-            submit: cmsBlockText(content, 'newsletter', 'submit'),
+            title: blockCms('newsletter', 'title'),
+            lead: blockCms('newsletter', 'lead'),
+            emailLabel: blockCms('newsletter', 'emailLabel'),
+            nameLabel: blockCms('newsletter', 'nameLabel'),
+            submit: blockCms('newsletter', 'submit'),
             success: cmsBlockText(content, 'newsletter', 'success'),
-            privacyNote: cmsBlockText(content, 'newsletter', 'privacyNote'),
+            privacyNote: blockCms('newsletter', 'privacyNote'),
             privacyLinkLabel: commonContent.nav?.privacyNav || '',
+            consentLabel: blockCms('newsletter', 'consentLabel'),
           }}
         />
       )}
@@ -276,26 +292,14 @@ export default async function BlogPostPage({ params }: Props) {
           articleSlug={post.slug}
           articleTitle={post.title}
           labels={{
-            title: cmsBlockText(content, 'article_question', 'title'),
-            nameLabel: cmsBlockText(content, 'article_question', 'nameLabel'),
-            emailLabel: cmsBlockText(content, 'article_question', 'emailLabel'),
-            questionLabel: cmsBlockText(
-              content,
-              'article_question',
-              'questionLabel'
-            ),
-            subscribeLabel: cmsBlockText(
-              content,
-              'article_question',
-              'subscribeLabel'
-            ),
-            submit: cmsBlockText(content, 'article_question', 'submit'),
+            title: blockCms('article_question', 'title'),
+            nameLabel: blockCms('article_question', 'nameLabel'),
+            emailLabel: blockCms('article_question', 'emailLabel'),
+            questionLabel: blockCms('article_question', 'questionLabel'),
+            subscribeLabel: blockCms('article_question', 'subscribeLabel'),
+            submit: blockCms('article_question', 'submit'),
             success: cmsBlockText(content, 'article_question', 'success'),
-            privacyNote: cmsBlockText(
-              content,
-              'article_question',
-              'privacyNote'
-            ),
+            privacyNote: blockCms('article_question', 'privacyNote'),
             privacyLinkLabel: commonContent.nav?.privacyNav || '',
           }}
         />
@@ -305,7 +309,7 @@ export default async function BlogPostPage({ params }: Props) {
       {relatedPosts.length > 0 && (
         <section className="mt-16 border-t border-border pt-8">
           <h2 className="heading-2 mb-6 text-accent-orange">
-            {blogText('relatedPosts')}
+            {blogCms('relatedPosts')}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {relatedPosts.map((related) => (
@@ -329,15 +333,21 @@ export default async function BlogPostPage({ params }: Props) {
                   </div>
                 )}
                 <div className="p-4">
-                  <h3 className="heading-3 text-foreground group-hover:text-accent-orange">
-                    {related.title}
-                  </h3>
-                  <div
-                    className="mt-1 line-clamp-2 text-sm text-foreground/80 [&_p]:inline [&_p]:m-0"
-                    dangerouslySetInnerHTML={{
-                      __html: related.excerpt || '',
-                    }}
-                  />
+                  <CmsModelText
+                    model="post"
+                    field="title"
+                    objectId={related.id}
+                  >
+                    <h3 className="heading-3 text-foreground group-hover:text-accent-orange">
+                      {related.title}
+                    </h3>
+                    <div
+                      className="mt-1 line-clamp-2 text-sm text-foreground/80 [&_p]:inline [&_p]:m-0"
+                      dangerouslySetInnerHTML={{
+                        __html: related.excerpt || '',
+                      }}
+                    />
+                  </CmsModelText>
                 </div>
               </IntlLink>
             ))}

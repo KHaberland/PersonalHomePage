@@ -2,7 +2,11 @@
   "materials": {
     "fe-steel": {
       "id": "fe-steel",
-      "name": "Fe steel",
+      "name": {
+        "en": "Fe steel",
+        "ru": "Сталь Fe",
+        "lv": "Fe tērauds"
+      },
       "fullName": "",
       "processes": [
         "MAG",
@@ -11,7 +15,11 @@
     },
     "cr-ni-steel": {
       "id": "cr-ni-steel",
-      "name": "Cr-Ni steel",
+      "name": {
+        "en": "Cr-Ni steel",
+        "ru": "Сталь Cr-Ni",
+        "lv": "Cr-Ni tērauds"
+      },
       "fullName": "",
       "processes": [
         "MAG",
@@ -20,7 +28,11 @@
     },
     "al-alloys": {
       "id": "al-alloys",
-      "name": "Al alloy",
+      "name": {
+        "en": "Al alloy",
+        "ru": "Алюминиевый сплав",
+        "lv": "Al sakausējums"
+      },
       "fullName": "",
       "processes": [
         "TIG",
@@ -102,25 +114,45 @@
         "thin": [
           {
             "id": "ferroline-c6x1",
-            "name": "Ferroline C6X1"
+            "name": {
+              "en": "Argon (93%), Carbon dioxide (6%), Oxygen (1%)",
+              "ru": "Аргон (93%), Углекислый газ (6%), Кислород (1%)",
+              "lv": "Argons (93%), Oglekļa dioksīds (6%), Skābeklis (1%)"
+            }
           },
           {
             "id": "ferroline-c8",
-            "name": "Ferroline C8"
+            "name": {
+              "en": "Argon (92%), Carbon dioxide (8%)",
+              "ru": "Аргон (92%), Углекислый газ (8%)",
+              "lv": "Argons (92%), Oglekļa dioksīds (8%)"
+            }
           }
         ],
         "thick": [
           {
             "id": "ferroline-c25",
-            "name": "Ferroline C25"
+            "name": {
+              "en": "Argon (75%), Carbon dioxide (25%)",
+              "ru": "Аргон (75%), Углекислый газ (25%)",
+              "lv": "Argons (75%), Oglekļa dioksīds (25%)"
+            }
           },
           {
             "id": "ferroline-c18",
-            "name": "Ferroline C18"
+            "name": {
+              "en": "Argon (82%), Carbon dioxide (18%)",
+              "ru": "Аргон (82%), Углекислый газ (18%)",
+              "lv": "Argons (82%), Oglekļa dioksīds (18%)"
+            }
           },
           {
             "id": "ferroline-c12x2",
-            "name": "Ferroline C12X2"
+            "name": {
+              "en": "Argon (86%), Carbon dioxide (12%), Oxygen (2%)",
+              "ru": "Аргон (86%), Углекислый газ (12%), Кислород (2%)",
+              "lv": "Argons (86%), Oglekļa dioksīds (12%), Skābeklis (2%)"
+            }
           }
         ]
       },
@@ -138,7 +170,11 @@
         "thick": [
           {
             "id": "aluline-he30",
-            "name": "Aluline He30"
+            "name": {
+              "en": "Argon (70%), Helium (30%)",
+              "ru": "Аргон (70%), Гелий (30%)",
+              "lv": "Argons (70%), Hēlijs (30%)"
+            }
           }
         ]
       }
@@ -148,21 +184,37 @@
         "thin": [
           {
             "id": "inoxline-c3h1",
-            "name": "Inoxline C3H1"
+            "name": {
+              "en": "Argon (86%), Carbon dioxide (3%), Hydrogen (1%)",
+              "ru": "Аргон (86%), Углекислый газ (3%), Водород (1%)",
+              "lv": "Argons (86%), Oglekļa dioksīds (3%), Ūdeņradis (1%)"
+            }
           },
           {
             "id": "inoxline-c2",
-            "name": "Inoxline C2"
+            "name": {
+              "en": "Argon (97.5%), Carbon dioxide (2.5%)",
+              "ru": "Аргон (97,5%), Углекислый газ (2,5%)",
+              "lv": "Argons (97,5%), Oglekļa dioksīds (2,5%)"
+            }
           },
           {
             "id": "inoxline-x2",
-            "name": "Inoxline X2"
+            "name": {
+              "en": "Argon (98%), Oxygen (2%)",
+              "ru": "Аргон (98%), Кислород (2%)",
+              "lv": "Argons (98%), Skābeklis (2%)"
+            }
           }
         ],
         "thick": [
           {
             "id": "inoxline-he15c2",
-            "name": "Inoxline He15C2"
+            "name": {
+              "en": "Argon (83%), Helium (15%), Carbon dioxide (2%)",
+              "ru": "Аргон (83%), Гелий (15%), Углекислый газ (2%)",
+              "lv": "Argons (83%), Hēlijs (15%), Oglekļa dioksīds (2%)"
+            }
           }
         ]
       },
@@ -178,17 +230,29 @@
           },
           {
             "id": "inoxline-he3h1",
-            "name": "Inoxline He3H1"
+            "name": {
+              "en": "Argon (85.5%), Helium (3%), Hydrogen (1.5%)",
+              "ru": "Аргон (85,5%), Гелий (3%), Водород (1,5%)",
+              "lv": "Argons (85,5%), Hēlijs (3%), Ūdeņradis (1,5%)"
+            }
           }
         ],
         "thick": [
           {
             "id": "inoxline-he3h1",
-            "name": "Inoxline He3H1"
+            "name": {
+              "en": "Argon (85.5%), Helium (3%), Hydrogen (1.5%)",
+              "ru": "Аргон (85,5%), Гелий (3%), Водород (1,5%)",
+              "lv": "Argons (85,5%), Hēlijs (3%), Ūdeņradis (1,5%)"
+            }
           },
           {
             "id": "inoxline-h5",
-            "name": "Inoxline H5"
+            "name": {
+              "en": "Argon (85%), Hydrogen (5%)",
+              "ru": "Аргон (85%), Водород (5%)",
+              "lv": "Argons (85%), Ūdeņradis (5%)"
+            }
           }
         ]
       }
@@ -206,21 +270,37 @@
           },
           {
             "id": "aluline-he30",
-            "name": "Aluline He30"
+            "name": {
+              "en": "Argon (70%), Helium (30%)",
+              "ru": "Аргон (70%), Гелий (30%)",
+              "lv": "Argons (70%), Hēlijs (30%)"
+            }
           }
         ],
         "thick": [
           {
             "id": "aluline-he30",
-            "name": "Aluline He30"
+            "name": {
+              "en": "Argon (70%), Helium (30%)",
+              "ru": "Аргон (70%), Гелий (30%)",
+              "lv": "Argons (70%), Hēlijs (30%)"
+            }
           },
           {
             "id": "aluline-he50",
-            "name": "Aluline He50"
+            "name": {
+              "en": "Argon (50%), Helium (50%)",
+              "ru": "Аргон (50%), Гелий (50%)",
+              "lv": "Argons (50%), Hēlijs (50%)"
+            }
           },
           {
             "id": "aluline-he70",
-            "name": "Aluline He70"
+            "name": {
+              "en": "Argon (30%), Helium (70%)",
+              "ru": "Аргон (30%), Гелий (70%)",
+              "lv": "Argons (30%), Hēlijs (70%)"
+            }
           }
         ]
       },
@@ -236,21 +316,37 @@
           },
           {
             "id": "aluline-he30",
-            "name": "Aluline He30"
+            "name": {
+              "en": "Argon (70%), Helium (30%)",
+              "ru": "Аргон (70%), Гелий (30%)",
+              "lv": "Argons (70%), Hēlijs (30%)"
+            }
           }
         ],
         "thick": [
           {
             "id": "aluline-he30",
-            "name": "Aluline He30"
+            "name": {
+              "en": "Argon (70%), Helium (30%)",
+              "ru": "Аргон (70%), Гелий (30%)",
+              "lv": "Argons (70%), Hēlijs (30%)"
+            }
           },
           {
             "id": "aluline-he50",
-            "name": "Aluline He50"
+            "name": {
+              "en": "Argon (50%), Helium (50%)",
+              "ru": "Аргон (50%), Гелий (50%)",
+              "lv": "Argons (50%), Hēlijs (50%)"
+            }
           },
           {
             "id": "aluline-he70",
-            "name": "Aluline He70"
+            "name": {
+              "en": "Argon (30%), Helium (70%)",
+              "ru": "Аргон (30%), Гелий (70%)",
+              "lv": "Argons (30%), Hēlijs (70%)"
+            }
           }
         ]
       }
@@ -267,7 +363,11 @@
     },
     {
       "id": "forming-gas",
-      "name": "Forming gas (10% H₂ + N₂)"
+      "name": {
+        "en": "Forming gas (Nitrogen (90%), Hydrogen (10%))",
+        "ru": "Формирующий газ (Азот (90%), Водород (10%))",
+        "lv": "Formējošā gāze (Slāpeklis (90%), Ūdeņradis (10%))"
+      }
     }
   ],
   "gasProperties": {
@@ -330,9 +430,9 @@
       "silicateIslands": "medium",
       "cleaningDifficulty": "easy",
       "application": {
-        "en": "Designed for welding carbon steels across a wide thickness range and can be used as an alternative to Ferroline C18. Advantages: a soft welding arc, comfortable seam control, good edge wetting, stable, deep and uniform penetration, and easy removal of spatter. Suitable for welding various products in industrial and small-scale production.",
-        "ru": "Предназначена для сварки углеродистых сталей в широком диапазоне толщин, может использоваться как альтернатива Ferroline C18. Преимущества: мягкая сварочная дуга, комфортное ведение шва, хорошее смачивание кромок металла, стабильное, глубокое и равномерное проплавление, лёгкая очистка металла от брызг. Может использоваться для сварки любых изделий в промышленном и мелком производстве",
-        "lv": "Paredzēta oglekļa tēraudu metināšanai plašā biezumu diapazonā, var izmantot kā alternatīvu Ferroline C18. Priekšrocības: mīksta metināšanas loka, ērta šuves vadība, laba metāla malu samitrināšana, stabils, dziļš un vienmērīgs izkausējums, viegla šļakatu noņemšana. Piemērota dažādu izstrādājumu metināšanai rūpnieciskā un nelielā ražošanā."
+        "en": "Designed for welding carbon steels across a wide thickness range and can be used as an alternative to Argon (82%), Carbon dioxide (18%). Advantages: a soft welding arc, comfortable seam control, good edge wetting, stable, deep and uniform penetration, and easy removal of spatter. Suitable for welding various products in industrial and small-scale production.",
+        "ru": "Предназначена для сварки углеродистых сталей в широком диапазоне толщин, может использоваться как альтернатива Аргон (82%), Углекислый газ (18%). Преимущества: мягкая сварочная дуга, комфортное ведение шва, хорошее смачивание кромок металла, стабильное, глубокое и равномерное проплавление, лёгкая очистка металла от брызг. Может использоваться для сварки любых изделий в промышленном и мелком производстве",
+        "lv": "Paredzēta oglekļa tēraudu metināšanai plašā biezumu diapazonā, var izmantot kā alternatīvu Argons (82%), Oglekļa dioksīds (18%). Priekšrocības: mīksta metināšanas loka, ērta šuves vadība, laba metāla malu samitrināšana, stabils, dziļš un vienmērīgs izkausējums, viegla šļakatu noņemšana. Piemērota dažādu izstrādājumu metināšanai rūpnieciskā un nelielā ražošanā."
       },
       "recommendedThickness": [
         "thick"
@@ -409,9 +509,9 @@
       "smokeEmission": "low",
       "spatter": "low",
       "application": {
-        "en": "This welding mixture is used for welding high-alloy steels, mainly stainless steels of grades AISI 304 (C ≤ 0.08%, Cr 17.5–20%, Fe 65–74%, Ni 8–11%, Mn, P, S, Cu) and AISI 316 (with added Mo). These materials are welded using mixtures with a low content of active gases—oxygen and carbon dioxide. The mixture is most effective for welding thin and medium thickness metal. It provides minimal soot and somewhat higher oxidation of the weld compared to Inoxline C2. To improve process stability at low currents, the use of pulsed power sources is recommended.",
+        "en": "This welding mixture is used for welding high-alloy steels, mainly stainless steels of grades AISI 304 (C ≤ 0.08%, Cr 17.5–20%, Fe 65–74%, Ni 8–11%, Mn, P, S, Cu) and AISI 316 (with added Mo). These materials are welded using mixtures with a low content of active gases—oxygen and carbon dioxide. The mixture is most effective for welding thin and medium thickness metal. It provides minimal soot and somewhat higher oxidation of the weld compared to Argon (97.5%), Carbon dioxide (2.5%). To improve process stability at low currents, the use of pulsed power sources is recommended.",
         "ru": "Рекомендуется для MAG-сварки нержавеющих сталей тонких толщин с акцентом на чистоту шва и стабильность дуги.",
-        "lv": "Šis metināšanas maisījums tiek izmantots augstleģēto tēraudu, galvenokārt nerūsējošo tēraudu AISI 304 (C ≤ 0,08 %, Cr 17,5–20 %, Fe 65–74 %, Ni 8–11 %, Mn, P, S, Cu) un AISI 316 (ar Mo piedevu) metināšanai. Šo materiālu metināšanai izmanto maisījumus ar zemu aktīvo gāzu saturu — skābekli un oglekļa dioksīdu. Maisījums visefektīvāk piemērots metāla mazam un vidējam biezumam. Tas nodrošina minimālu šuves apdegumu un nedaudz lielāku oksidēšanos salīdzinājumā ar maisījumu Inoxline C2. Procesa stabilitātes uzlabošanai darbā ar mazām strāvām ieteicams izmantot impulsu barošanas avotus."
+        "lv": "Šis metināšanas maisījums tiek izmantots augstleģēto tēraudu, galvenokārt nerūsējošo tēraudu AISI 304 (C ≤ 0,08 %, Cr 17,5–20 %, Fe 65–74 %, Ni 8–11 %, Mn, P, S, Cu) un AISI 316 (ar Mo piedevu) metināšanai. Šo materiālu metināšanai izmanto maisījumus ar zemu aktīvo gāzu saturu — skābekli un oglekļa dioksīdu. Maisījums visefektīvāk piemērots metāla mazam un vidējam biezumam. Tas nodrošina minimālu šuves apdegumu un nedaudz lielāku oksidēšanos salīdzinājumā ar maisījumu Argons (97,5%), Oglekļa dioksīds (2,5%). Procesa stabilitātes uzlabošanai darbā ar mazām strāvām ieteicams izmantot impulsu barošanas avotus."
       },
       "recommendedThickness": [
         "thin"

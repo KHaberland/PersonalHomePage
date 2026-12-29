@@ -17,4 +17,20 @@ describe('htmlToPlainText', () => {
       'Line one Line two'
     );
   });
+
+  it('decodes common HTML entities after stripping tags', () => {
+    expect(
+      htmlToPlainText('<p><i>Book &quot;MIG / MAG&quot; &amp; gases</i></p>')
+    ).toBe('Book "MIG / MAG" & gases');
+  });
+
+  it('keeps thickness comparison signs that look like broken HTML tags', () => {
+    expect(
+      htmlToPlainText(
+        '<p>Select: < 10 (5) mm — less than 10(5) mm; > 10 (5) mm - more than 10 (5) mm</p>'
+      )
+    ).toBe(
+      'Select: < 10 (5) mm — less than 10(5) mm; > 10 (5) mm - more than 10 (5) mm'
+    );
+  });
 });

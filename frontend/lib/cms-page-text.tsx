@@ -19,3 +19,24 @@ export function cmsText(
     </CmsText>
   );
 }
+
+/** Rich HTML from CMS (lists/paragraphs) with optional Site → Admin badge. */
+export function cmsHtml(
+  page: string,
+  block: string,
+  key: string,
+  html: string
+): ReactNode {
+  if (!html) {
+    return html;
+  }
+
+  return (
+    <CmsText page={page} block={block} cmsKey={key} className="block">
+      <div
+        className="cms-rich-text"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </CmsText>
+  );
+}

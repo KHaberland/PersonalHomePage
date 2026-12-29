@@ -8,9 +8,12 @@ import { getSeoMetadata } from './api';
 import {
   getBaseUrl,
   getCanonicalUrl,
+  getLanguageAlternates,
   getOpenGraphMetadata,
+  resolveDocumentTitle,
   SITE_NAME,
 } from './seo';
+import { htmlToPlainText } from './html-to-plain-text';
 
 type Locale = string;
 type SupportedLang = 'en' | 'ru' | 'lv';
@@ -85,10 +88,11 @@ export async function createPageMetadata(
   });
 
   return {
-    title,
-    description,
+    title: resolveDocumentTitle(title),
+    description: htmlToPlainText(description),
     alternates: {
       canonical: getCanonicalUrl(path, locale),
+      languages: getLanguageAlternates(path),
     },
     openGraph,
     twitter,
@@ -119,9 +123,10 @@ export async function createArticleMetadata(params: {
     author,
   } = params;
 
+  const plainDescription = htmlToPlainText(description) || title;
   const { openGraph, twitter } = getOpenGraphMetadata({
     title,
-    description,
+    description: plainDescription,
     path,
     locale,
     image,
@@ -133,10 +138,11 @@ export async function createArticleMetadata(params: {
   });
 
   return {
-    title: `${title} | ${SITE_NAME}`,
-    description,
+    title: resolveDocumentTitle(title),
+    description: plainDescription,
     alternates: {
       canonical: getCanonicalUrl(path, locale),
+      languages: getLanguageAlternates(path),
     },
     openGraph,
     twitter,
@@ -148,7 +154,7 @@ export async function getDefaultMetadata(locale: Locale): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'seo' });
   const title = t('defaultTitle');
   const description = t('defaultDescription');
-  const path = locale === 'en' ? '' : `/${locale}`;
+  const path = '';
 
   const { openGraph, twitter } = getOpenGraphMetadata({
     title,
@@ -162,8 +168,12 @@ export async function getDefaultMetadata(locale: Locale): Promise<Metadata> {
       default: title,
       template: `%s | ${SITE_NAME}`,
     },
-    description,
+    description: htmlToPlainText(description),
     metadataBase: new URL(getBaseUrl()),
+    alternates: {
+      canonical: getCanonicalUrl(path, locale),
+      languages: getLanguageAlternates(path),
+    },
     openGraph,
     twitter,
   };

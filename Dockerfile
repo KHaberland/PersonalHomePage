@@ -16,7 +16,9 @@ COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/ .
-# CMD будет настроен в Фазе 1 (Django)
+ENV DJANGO_SETTINGS_MODULE=config.settings
+EXPOSE 8000
+CMD ["python", "start_production.py"]
 
 # Этап 2: Frontend (Next.js) - будет дополнен в Фазе 2
 # FROM node:20-alpine as frontend

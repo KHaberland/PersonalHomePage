@@ -20,7 +20,7 @@ export type ToolCardItem = {
 
 type ToolCardLinkProps = {
   tool: ToolCardItem;
-  ctaText?: string;
+  ctaText?: ReactNode;
   /** Главная: компактная сетка; /tools — крупная карточка со стрелкой */
   density?: 'compact' | 'comfortable';
 };
