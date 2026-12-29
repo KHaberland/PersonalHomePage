@@ -195,6 +195,8 @@ class SubscriberReferenceAdmin(admin.ModelAdmin):
         "doi_confirmed",
         "brevo_pending",
         "first_source",
+        "consent_given_at",
+        "consent_text_version",
         "updated_at",
     ]
     list_filter = [
@@ -205,7 +207,15 @@ class SubscriberReferenceAdmin(admin.ModelAdmin):
         "locale",
     ]
     search_fields = ["email", "brevo_contact_id", "first_article_slug"]
-    readonly_fields = ["created_at", "updated_at"]
+    readonly_fields = [
+        "created_at",
+        "updated_at",
+        "consent_given_at",
+        "consent_locale",
+        "consent_source",
+        "consent_text_version",
+        "consent_page_path",
+    ]
     ordering = ["-updated_at"]
 
 

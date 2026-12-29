@@ -95,6 +95,7 @@ class LeadsApiTest(TestCase):
                     "page_path": "/ru/blog/test-post",
                     "article_slug": "test-post",
                     "article_title": "Test Post",
+                    "consent": True,
                 },
                 content_type="application/json",
             )
@@ -115,6 +116,63 @@ class LeadsApiTest(TestCase):
                 email="reader@example.com",
             ).count(),
             1,
+        )
+        subscriber = SubscriberReference.objects.get(email="reader@example.com")
+        self.assertIsNotNone(subscriber.consent_given_at)
+        self.assertEqual(subscriber.consent_locale, "ru")
+        self.assertEqual(subscriber.consent_source, "blog_subscribe")
+        self.assertEqual(subscriber.consent_text_version, "newsletter-consent-v1")
+        self.assertEqual(subscriber.consent_page_path, "/ru/blog/test-post")
+        self.assertFalse(subscriber.doi_confirmed)
+        self.assertTrue(subscriber.brevo_pending)
+
+    def test_subscribe_requires_consent(self):
+        response = self.client.post(
+            reverse("leads:subscribe"),
+            data={
+                "email": "reader@example.com",
+                "locale": "en",
+                "consent": False,
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(
+            SubscriberReference.objects.filter(email="reader@example.com").exists()
+        )
+
+    def test_inquiry_and_question_accept_blank_name(self):
+        inquiry = self.client.post(
+            reverse("leads:inquiries"),
+            data={
+                "email": "noname@example.com",
+                "request_type": "training",
+                "message": "Need training.",
+                "locale": "en",
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(inquiry.status_code, 200)
+        self.assertTrue(
+            ContactInquiry.objects.filter(email="noname@example.com", name="").exists()
+        )
+
+        question = self.client.post(
+            reverse("leads:article-question"),
+            data={
+                "email": "noname-q@example.com",
+                "question": "Why porosity?",
+                "locale": "en",
+                "article_slug": "mig-basics",
+                "article_title": "MIG Basics",
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(question.status_code, 200)
+        self.assertTrue(
+            ArticleQuestion.objects.filter(
+                email="noname-q@example.com", name=""
+            ).exists()
         )
 
     def test_article_question_creates_records(self):
@@ -180,6 +238,11 @@ class LeadsApiTest(TestCase):
             ).count(),
             1,
         )
+        subscriber = SubscriberReference.objects.get(email="jane@example.com")
+        self.assertIsNotNone(subscriber.consent_given_at)
+        self.assertEqual(subscriber.consent_source, "article_question")
+        self.assertEqual(subscriber.consent_text_version, "newsletter-consent-v1")
+        self.assertFalse(subscriber.doi_confirmed)
 
     def test_honeypot_returns_ok_without_save(self):
         response = self.client.post(
@@ -188,6 +251,7 @@ class LeadsApiTest(TestCase):
                 "email": "bot@example.com",
                 "locale": "en",
                 "website": "spam",
+                "consent": True,
             },
             content_type="application/json",
         )
@@ -201,7 +265,7 @@ class LeadsApiTest(TestCase):
     def test_subscribe_invalid_email(self):
         response = self.client.post(
             reverse("leads:subscribe"),
-            data={"email": "not-an-email", "locale": "en"},
+            data={"email": "not-an-email", "locale": "en", "consent": True},
             content_type="application/json",
         )
 
@@ -326,14 +390,18 @@ class LeadsRateLimitTest(TestCase):
         for index in range(2):
             response = self.client.post(
                 url,
-                data={"email": f"reader{index}@example.com", "locale": "en"},
+                data={
+                    "email": f"reader{index}@example.com",
+                    "locale": "en",
+                    "consent": True,
+                },
                 content_type="application/json",
             )
             self.assertEqual(response.status_code, 200, msg=f"request {index + 1}")
 
         response = self.client.post(
             url,
-            data={"email": "reader3@example.com", "locale": "en"},
+            data={"email": "reader3@example.com", "locale": "en", "consent": True},
             content_type="application/json",
         )
         self.assertEqual(response.status_code, 429)
@@ -427,6 +495,7 @@ class BrevoSubscribeIntegrationTest(TransactionTestCase):
                 "name": "Reader",
                 "locale": "ru",
                 "article_slug": "test-post",
+                "consent": True,
             },
             content_type="application/json",
         )
@@ -455,6 +524,7 @@ class BrevoSubscribeIntegrationTest(TransactionTestCase):
             data={
                 "email": "reader@example.com",
                 "locale": "en",
+                "consent": True,
             },
             content_type="application/json",
         )
@@ -793,6 +863,13 @@ class PostNewsletterCampaignTest(TestCase):
         self.assertEqual(results[0]["status"], "dry_run")
         self.assertEqual(results[0]["subject"], "Основы MIG")
 
+    def test_campaign_html_contains_unsubscribe_link(self):
+        from apps.leads.services.newsletter.campaign import _build_html_campaign
+
+        _subject, html = _build_html_campaign(self.post, "en")
+        self.assertIn("{{ unsubscribe }}", html)
+        self.assertIn("Unsubscribe", html)
+
 
 BREVO_INQUIRY_SETTINGS = {
     **BREVO_QUESTION_SETTINGS,
@@ -952,3 +1029,59 @@ class RetryBrevoSyncTest(TransactionTestCase):
         subscriber.refresh_from_db()
         self.assertFalse(subscriber.brevo_pending)
         self.assertEqual(subscriber.brevo_contact_id, "999")
+
+
+class LeadRetentionTest(TestCase):
+    def test_purge_expired_leads_respects_retention_periods(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from apps.leads.retention import purge_expired_leads
+
+        now = timezone.now()
+        old_inquiry = ContactInquiry.objects.create(
+            email="old-inquiry@example.com",
+            locale="en",
+            request_type=ContactInquiry.RequestType.OTHER,
+            message="Old",
+        )
+        ContactInquiry.objects.filter(pk=old_inquiry.pk).update(
+            created_at=now - timedelta(days=731)
+        )
+        ContactInquiry.objects.create(
+            email="fresh-inquiry@example.com",
+            locale="en",
+            request_type=ContactInquiry.RequestType.OTHER,
+            message="Fresh",
+        )
+        old_unconfirmed = SubscriberReference.objects.create(
+            email="old-pending@example.com",
+            locale="en",
+            doi_confirmed=False,
+        )
+        SubscriberReference.objects.filter(pk=old_unconfirmed.pk).update(
+            created_at=now - timedelta(days=31)
+        )
+        SubscriberReference.objects.create(
+            email="active@example.com",
+            locale="en",
+            doi_confirmed=True,
+            newsletter=True,
+        )
+
+        result = purge_expired_leads(now=now)
+
+        self.assertGreaterEqual(result["inquiries"], 1)
+        self.assertFalse(
+            ContactInquiry.objects.filter(email="old-inquiry@example.com").exists()
+        )
+        self.assertTrue(
+            ContactInquiry.objects.filter(email="fresh-inquiry@example.com").exists()
+        )
+        self.assertFalse(
+            SubscriberReference.objects.filter(email="old-pending@example.com").exists()
+        )
+        self.assertTrue(
+            SubscriberReference.objects.filter(email="active@example.com").exists()
+        )

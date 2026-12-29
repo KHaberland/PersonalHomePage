@@ -1,6 +1,7 @@
 'use client';
 
 import { type FormEvent, type ReactNode, useState } from 'react';
+import { Link } from '@/i18n/navigation';
 import {
   getLeadTrackingFields,
   LEAD_HONEYPOT_FIELD,
@@ -14,14 +15,16 @@ export type ContactFormLabels = {
   formName: ReactNode;
   formEmail: ReactNode;
   formRequestType: ReactNode;
-  formRequestTypePlaceholder: ReactNode;
-  requestTypeDefects: ReactNode;
-  requestTypeProcess: ReactNode;
-  requestTypeTraining: ReactNode;
-  requestTypeCooperation?: ReactNode;
-  requestTypeCommercial?: ReactNode;
+  /** Plain string only — <option> cannot contain <span> from CmsText. */
+  formRequestTypePlaceholder: string;
+  requestTypeDefects: string;
+  requestTypeProcess: string;
+  requestTypeTraining: string;
+  requestTypeCooperation?: string;
+  requestTypeCommercial?: string;
   formMessage: ReactNode;
   formHint: ReactNode;
+  privacyLinkLabel?: ReactNode;
   formSuccess: string;
   requestConsultation: ReactNode;
 };
@@ -51,7 +54,7 @@ export function ContactForm({ locale, labels }: Props) {
 
     try {
       const response = await submitContactInquiry({
-        name: name.trim(),
+        name: name.trim() || undefined,
         email: email.trim(),
         request_type: requestType,
         message: message.trim(),
@@ -87,7 +90,6 @@ export function ContactForm({ locale, labels }: Props) {
             id={inputId}
             name="name"
             type="text"
-            required
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="input-industrial w-full"
@@ -171,7 +173,19 @@ export function ContactForm({ locale, labels }: Props) {
         />
       </div>
 
-      {labels.formHint && <p className="caption">{labels.formHint}</p>}
+      {labels.formHint && (
+        <p className="caption">
+          {labels.formHint}
+          {labels.privacyLinkLabel && (
+            <>
+              {' '}
+              <Link href="/privacy" className="link-accent hover:underline">
+                {labels.privacyLinkLabel}
+              </Link>
+            </>
+          )}
+        </p>
+      )}
 
       {error && (
         <p className="text-sm text-red-400" role="alert">

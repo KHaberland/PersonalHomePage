@@ -259,10 +259,11 @@ export interface LeadSubscribePayload extends LeadTrackingPayload {
   name?: string;
   article_slug?: string;
   article_title?: string;
+  consent: boolean;
 }
 
 export interface LeadArticleQuestionPayload extends LeadTrackingPayload {
-  name: string;
+  name?: string;
   email: string;
   question: string;
   article_slug: string;
@@ -285,7 +286,7 @@ export interface ArticleFaqResponse {
 }
 
 export interface LeadContactInquiryPayload extends LeadTrackingPayload {
-  name: string;
+  name?: string;
   email: string;
   request_type: ContactRequestType;
   message: string;

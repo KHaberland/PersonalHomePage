@@ -16,7 +16,7 @@ class ArticleQuestion(models.Model):
         ANSWERED = "answered", "Answered"
         ARCHIVED = "archived", "Archived"
 
-    name = models.CharField(max_length=255)
+    name = models.CharField(max_length=255, blank=True)
     email = models.EmailField()
     locale = models.CharField(max_length=5, choices=LocaleChoices.choices)
     post = models.ForeignKey(
@@ -73,7 +73,7 @@ class ContactInquiry(models.Model):
         REPLIED = "replied", "Replied"
         CLOSED = "closed", "Closed"
 
-    name = models.CharField(max_length=255)
+    name = models.CharField(max_length=255, blank=True)
     email = models.EmailField()
     locale = models.CharField(max_length=5, choices=LocaleChoices.choices)
     request_type = models.CharField(max_length=32, choices=RequestType.choices)
@@ -127,6 +127,13 @@ class SubscriberReference(models.Model):
     )
     first_article_slug = models.SlugField(max_length=255, blank=True)
     brevo_pending = models.BooleanField(default=False)
+    consent_given_at = models.DateTimeField(null=True, blank=True)
+    consent_locale = models.CharField(
+        max_length=5, choices=LocaleChoices.choices, blank=True
+    )
+    consent_source = models.CharField(max_length=32, blank=True)
+    consent_text_version = models.CharField(max_length=64, blank=True)
+    consent_page_path = models.CharField(max_length=512, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

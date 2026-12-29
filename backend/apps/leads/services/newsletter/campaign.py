@@ -64,6 +64,8 @@ def _build_html_campaign(post: Post, locale: str) -> tuple[str, str]:
         f"<h2>{escape(title)}</h2>"
         f"<p>{escape(excerpt)}</p>"
         f'<p><a href="{escape(url)}">{escape(_read_more(locale))}</a></p>'
+        '<p><a href="{{ unsubscribe }}">'
+        f"{escape(_unsubscribe_label(locale))}</a></p>"
     )
     return subject, html
 
@@ -82,6 +84,15 @@ def _read_more(locale: str) -> str:
         "en": "Read more",
         "ru": "Читать статью",
         "lv": "Lasīt rakstu",
+    }
+    return labels.get(locale, labels["en"])
+
+
+def _unsubscribe_label(locale: str) -> str:
+    labels = {
+        "en": "Unsubscribe",
+        "ru": "Отписаться",
+        "lv": "Atrakstīties",
     }
     return labels.get(locale, labels["en"])
 
