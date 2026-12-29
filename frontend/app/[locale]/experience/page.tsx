@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import {
@@ -10,14 +10,14 @@ import { CmsModelText } from '@/components/cms/CmsModelText';
 import { Section } from '@/components/Section';
 import { getExperience } from '@/lib/api';
 import type { Lang } from '@/lib/api-types';
-import { getCmsPage } from '@/lib/cms-content';
-import { cmsText } from '@/lib/cms-page-text';
+import { getCmsPage, getCmsRichPage } from '@/lib/cms-content';
+import { cmsHtml, cmsText } from '@/lib/cms-page-text';
 import { htmlToPlainText } from '@/lib/html-to-plain-text';
 import { createPageMetadata } from '@/lib/metadata';
 
 const experiencePhotos = [
-  'DSC_2992.jpg',
-  'DSC_3010.jpg',
+  '3N6A5255 3_1.jpg',
+  '3N6A5236_1.jpg',
   'IMG20250618100959.jpg',
 ];
 
@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: Props) {
 
 function buildCaseItems(
   caseCms: (key: string) => ReactNode,
+  caseRich: (key: string) => ReactNode,
   caseText: (key: string) => string
 ): ExperienceCaseItem[] {
   const ids = ['case1', 'case2', 'case3'] as const;
@@ -53,10 +54,10 @@ function buildCaseItems(
       id: `${id}-slot`,
       title: caseCms(`${id}Title`),
       summary: caseCms(`${id}Summary`),
-      context: caseCms(`${id}Context`),
-      problem: caseCms(`${id}Problem`),
-      engineeringAction: caseCms(`${id}EngineeringAction`),
-      result: caseCms(`${id}Result`),
+      context: caseRich(`${id}Context`),
+      problem: caseRich(`${id}Problem`),
+      engineeringAction: caseRich(`${id}EngineeringAction`),
+      result: caseRich(`${id}Result`),
       moreHref: href || undefined,
       moreLabel: href && label ? caseCms(`${id}MoreLabel`) : undefined,
     };
@@ -68,18 +69,22 @@ export default async function ExperiencePage({ params }: Props) {
   setRequestLocale(locale);
   const lang = langFromLocale(locale);
 
-  const [apiExperience, content] = await Promise.all([
+  const [apiExperience, content, richContent] = await Promise.all([
     getExperience(lang).catch(() => []),
     getCmsPage('experience', locale),
+    getCmsRichPage('experience', locale),
   ]);
   const experienceText = (key: string) => content.ui?.[key] || '';
   const caseText = (key: string) => content.cases?.[key] || '';
+  const caseRichHtml = (key: string) => richContent.cases?.[key] || '';
   const experienceCms = (key: string) =>
     cmsText('experience', 'ui', key, experienceText(key));
   const caseCms = (key: string) =>
     cmsText('experience', 'cases', key, caseText(key));
+  const caseRich = (key: string) =>
+    cmsHtml('experience', 'cases', key, caseRichHtml(key));
 
-  const caseItems = buildCaseItems(caseCms, caseText);
+  const caseItems = buildCaseItems(caseCms, caseRich, caseText);
   const caseLabels = {
     toggleShow: experienceCms('caseToggleShow'),
     toggleHide: experienceCms('caseToggleHide'),
@@ -164,8 +169,12 @@ export default async function ExperiencePage({ params }: Props) {
           href="/solutions"
           className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-orange underline-offset-4 hover:underline"
         >
-          {experienceCms('relatedPatternsCta')}
-          <span aria-hidden>→</span>
+          <Fragment key="related-patterns-cta">
+            {experienceCms('relatedPatternsCta')}
+          </Fragment>
+          <span key="related-patterns-arrow" aria-hidden>
+            →
+          </span>
         </Link>
       </section>
 

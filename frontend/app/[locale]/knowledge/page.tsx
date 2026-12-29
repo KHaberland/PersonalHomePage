@@ -1,11 +1,15 @@
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { setRequestLocale } from 'next-intl/server';
+import { CmsModelText } from '@/components/cms/CmsModelText';
 import { Section } from '@/components/Section';
 import { getCategories, getPosts } from '@/lib/api';
 import type { Lang } from '@/lib/api-types';
 import { getCmsPage } from '@/lib/cms-content';
+import { cmsText } from '@/lib/cms-page-text';
 import { createPageMetadata } from '@/lib/metadata';
+
+const CMS_PAGE = 'knowledge';
 
 /** Разделы базы знаний: заголовки берутся из Category по slug. */
 const KNOWLEDGE_SECTIONS: { slug: string }[] = [
@@ -72,16 +76,18 @@ export default async function KnowledgePage({ params }: Props) {
   ]);
 
   const knowledgeText = (key: string) => content.ui?.[key] || '';
+  const knowledgeCms = (key: string) =>
+    cmsText(CMS_PAGE, 'ui', key, knowledgeText(key));
   const categoryMap = new Map(categories.map((c) => [c.slug, c]));
 
   return (
     <Section bordered={false} scrollMargin={false}>
-      <p className="eyebrow-blue mb-3">{knowledgeText('eyebrow')}</p>
+      <p className="eyebrow-blue mb-3">{knowledgeCms('eyebrow')}</p>
       <h1 className="heading-1 mb-4 text-accent-orange">
-        {knowledgeText('title')}
+        {knowledgeCms('title')}
       </h1>
-      <p className="lead mb-3 max-w-3xl">{knowledgeText('description')}</p>
-      <p className="caption mb-12 max-w-3xl">{knowledgeText('schemaNote')}</p>
+      <p className="lead mb-3 max-w-3xl">{knowledgeCms('description')}</p>
+      <p className="caption mb-12 max-w-3xl">{knowledgeCms('schemaNote')}</p>
 
       <div className="space-y-16">
         {KNOWLEDGE_SECTIONS.map(({ slug }, idx) => {
@@ -121,15 +127,21 @@ export default async function KnowledgePage({ params }: Props) {
                         </div>
                       )}
                       <div className="p-4">
-                        <h3 className="heading-3 text-foreground group-hover:text-accent-orange">
-                          {post.title}
-                        </h3>
-                        <div
-                          className="mt-1 line-clamp-2 text-sm text-foreground/80 [&_p]:inline [&_p]:m-0"
-                          dangerouslySetInnerHTML={{
-                            __html: post.excerpt || '',
-                          }}
-                        />
+                        <CmsModelText
+                          model="post"
+                          field="title"
+                          objectId={post.id}
+                        >
+                          <h3 className="heading-3 text-foreground group-hover:text-accent-orange">
+                            {post.title}
+                          </h3>
+                          <div
+                            className="mt-1 line-clamp-2 text-sm text-foreground/80 [&_p]:inline [&_p]:m-0"
+                            dangerouslySetInnerHTML={{
+                              __html: post.excerpt || '',
+                            }}
+                          />
+                        </CmsModelText>
                         <p className="mt-2 text-xs text-foreground/50">
                           {post.published_at
                             ? new Date(post.published_at).toLocaleDateString(
@@ -143,7 +155,7 @@ export default async function KnowledgePage({ params }: Props) {
                           )}
                         </p>
                         <span className="mt-3 inline-block text-sm font-medium text-accent-orange group-hover:underline">
-                          {knowledgeText('readMore')}
+                          {knowledgeCms('readMore')}
                         </span>
                       </div>
                     </Link>
@@ -151,7 +163,7 @@ export default async function KnowledgePage({ params }: Props) {
                 </div>
               ) : (
                 <p className="card px-4 py-6 text-foreground/60">
-                  {knowledgeText('noArticles')}
+                  {knowledgeCms('noArticles')}
                 </p>
               )}
             </section>
@@ -161,34 +173,34 @@ export default async function KnowledgePage({ params }: Props) {
 
       <section className="mt-16 border-t border-border pt-8">
         <h2 className="heading-2 mb-4 text-accent-orange">
-          {knowledgeText('systemLinksTitle')}
+          {knowledgeCms('systemLinksTitle')}
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
           <Link href="/solutions" className="card card-interactive block p-6">
             <h3 className="heading-3 text-foreground">
-              {knowledgeText('solutionCtaTitle')}
+              {knowledgeCms('solutionCtaTitle')}
             </h3>
             <p className="mt-2 text-sm text-foreground/80">
-              {knowledgeText('solutionCtaText')}
+              {knowledgeCms('solutionCtaText')}
             </p>
             <span className="link-accent mt-4 inline-block text-sm">
-              {knowledgeText('solutionCta')} →
+              {knowledgeCms('solutionCta')} →
             </span>
           </Link>
           <Link href="/blog" className="card card-interactive block p-6">
             <h3 className="heading-3 text-foreground">
-              {knowledgeText('blogLinkTitle')}
+              {knowledgeCms('blogLinkTitle')}
             </h3>
             <p className="mt-2 text-sm text-foreground/80">
-              {knowledgeText('blogLinkText')}
+              {knowledgeCms('blogLinkText')}
             </p>
           </Link>
           <Link href="/book" className="card card-interactive block p-6">
             <h3 className="heading-3 text-foreground">
-              {knowledgeText('bookLinkTitle')}
+              {knowledgeCms('bookLinkTitle')}
             </h3>
             <p className="mt-2 text-sm text-foreground/80">
-              {knowledgeText('bookLinkText')}
+              {knowledgeCms('bookLinkText')}
             </p>
           </Link>
         </div>

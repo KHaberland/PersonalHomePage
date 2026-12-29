@@ -61,6 +61,9 @@ class SEOMetadata(models.Model):
         TOOLS = "tools", "Tools"
         CONTACT = "contact", "Contact"
         BOOK = "book", "Book"
+        PRIVACY = "privacy", "Privacy"
+        COOKIE_POLICY = "cookiePolicy", "Cookie policy"
+        TERMS = "terms", "Terms"
 
     class Language(models.TextChoices):
         EN = "en", "English"

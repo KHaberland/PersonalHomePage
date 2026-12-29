@@ -15,7 +15,7 @@
     "bookTitle": "MAG/MIG Welding Book | Oleg Suvorov",
     "bookDescription": "Static authority artifact by Oleg Suvorov: a MAG/MIG welding book that supports credibility without replacing the knowledge hub or blog archive.",
     "toolsTitle": "Tools | Welding Calculators",
-    "toolsDescription": "Calculation layer for welding parameters: heat input, gas flow, shielding gas, cutting, cost, and welding settings.",
+    "toolsDescription": "Calculation layer for welding parameters: shielding gas selection and gas flow.",
     "knowledgeTitle": "Welding Knowledge Base | Articles",
     "knowledgeDescription": "Structured explanations of welding processes, gases, metallurgy, and defects. Use it as the reference layer before applying a solution pattern.",
     "blogTitle": "Technical Blog | Publications",
@@ -36,25 +36,9 @@
         "name": "Shielding Gas Calculator",
         "description": "Input: material, process and thickness; output: shielding gas mix with ISO designation and criteria scores."
       },
-      "heatInput": {
-        "name": "Heat Input Calculator",
-        "description": "Input voltage, current and travel speed; output heat input."
-      },
       "gasFlow": {
         "name": "Gas Flow Calculator",
         "description": "Input flow and time; output gas volume and cylinder duration."
-      },
-      "gasCutting": {
-        "name": "Gas Cutting Calculator",
-        "description": "Input thickness and fuel gas; output indicative cutting values."
-      },
-      "weldingCost": {
-        "name": "Welding Cost Calculator",
-        "description": "Input prices, gas and time; output an indicative cost split."
-      },
-      "weldingParameters": {
-        "name": "Welding Parameters Calculator",
-        "description": "Input joint and thickness; output starting welding parameters."
       }
     }
   },
@@ -64,5 +48,10 @@
     "fallbackBio": "<p class='home-about-p'>I am a Welding Engineer (IWE) with hands-on production experience and teaching background. My journey in welding began in 2011 after completing training in MMA and MAG processes at the 3rd Riga Vocational School.</p><p class='home-about-p'>Over the years as a welder, I gained experience in various production companies, from repair welding work to manufacturing rebar frameworks and metal structures. This provided me with a deep understanding of a welder's work in real conditions and the difference between theory and practice.</p><p class='home-about-p'>For nearly three years, I taught materials science, welding technology, and practical welding classes at a training center in Riga, focusing on skills directly applicable in the workplace.</p><p class='home-about-p'>Currently, I work as a Welding Engineer in an international company specializing in gas production and sales. In this role, I collaborate with managers, advise on the selection of shielding and combustible gases, conduct testing, participate in welding technology adjustments, and optimize process quality and stability.</p><p class='home-about-p home-about-p--gap-lg'>I am the author of a book on MAG/MIG welding. I hold a Bachelor's and Master's degree in Engineering (Instrumentation) from Riga Technical University. I have completed additional training: a Welding Coordination course according to DVS-IIW 1170 — International Welding Engineer (IWE), International Welding Engineer (IWE).</p>",
     "fallbackEducation": "",
     "fallbackQualifications": ""
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you requested does not exist or has been moved.",
+    "homeCta": "Back to home"
   }
 }

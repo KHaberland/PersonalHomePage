@@ -1,25 +1,42 @@
 import type { CalculatorSlug } from './index';
 
+export type CalculatorStaticExampleLabels = {
+  material: string;
+  process: string;
+  thickness: string;
+  gas: string;
+  result: string;
+  flowExample: string;
+  volumeExample: string;
+  cylinderExample: string;
+  scoreExample: string;
+};
+
 type Props = {
   slug: CalculatorSlug;
   className?: string;
+  labels: CalculatorStaticExampleLabels;
 };
 
 /** Статичная мини-инфографика: числа и схемы без привязки к вводу; пояснение — в подписи страницы. */
-export function CalculatorStaticExample({ slug, className = '' }: Props) {
+export function CalculatorStaticExample({
+  slug,
+  className = '',
+  labels,
+}: Props) {
   return (
     <div
       className={`rounded-lg border border-foreground/10 bg-background/50 p-4 ${className}`}
       role="img"
       aria-hidden
     >
-      {slug === 'gas-flow' && <GasFlowExample />}
-      {slug === 'shielding-gas' && <ShieldingGasExample />}
+      {slug === 'gas-flow' && <GasFlowExample labels={labels} />}
+      {slug === 'shielding-gas' && <ShieldingGasExample labels={labels} />}
     </div>
   );
 }
 
-function GasFlowExample() {
+function GasFlowExample({ labels }: { labels: CalculatorStaticExampleLabels }) {
   return (
     <svg
       viewBox="0 0 320 140"
@@ -36,10 +53,10 @@ function GasFlowExample() {
         strokeWidth="1"
       />
       <text x="28" y="48" className="fill-foreground/80 text-[11px]">
-        12 L/min × 45 min
+        {labels.flowExample}
       </text>
       <text x="28" y="68" className="fill-foreground/60 text-[10px]">
-        → ≈ 540 L
+        {labels.volumeExample}
       </text>
       <rect
         x="28"
@@ -50,19 +67,23 @@ function GasFlowExample() {
         className="fill-sky-500/25"
       />
       <text x="36" y="94" className="fill-foreground/75 text-[10px]">
-        e.g. 10 m³ cylinder
+        {labels.cylinderExample}
       </text>
     </svg>
   );
 }
 
-function ShieldingGasExample() {
+function ShieldingGasExample({
+  labels,
+}: {
+  labels: CalculatorStaticExampleLabels;
+}) {
   const steps = [
-    { x: 32, label: 'Material', state: 'completed' as const },
-    { x: 88, label: 'Process', state: 'completed' as const },
-    { x: 144, label: 'Thickness', state: 'active' as const },
-    { x: 200, label: 'Gas', state: 'pending' as const },
-    { x: 256, label: 'Result', state: 'pending' as const },
+    { x: 32, label: labels.material, state: 'completed' as const },
+    { x: 88, label: labels.process, state: 'completed' as const },
+    { x: 144, label: labels.thickness, state: 'active' as const },
+    { x: 200, label: labels.gas, state: 'pending' as const },
+    { x: 256, label: labels.result, state: 'pending' as const },
   ];
 
   return (
@@ -102,7 +123,7 @@ function ShieldingGasExample() {
               ? 'fill-foreground/70'
               : 'fill-foreground/45';
         return (
-          <g key={step.label}>
+          <g key={`${step.x}-${step.label}`}>
             {next && (
               <line
                 x1={step.x + 14}
@@ -153,7 +174,7 @@ function ShieldingGasExample() {
         strokeWidth="1"
       />
       <text x="206" y="112" className="fill-foreground/55 text-[8px]">
-        ISO · score 1–5
+        {labels.scoreExample}
       </text>
     </svg>
   );

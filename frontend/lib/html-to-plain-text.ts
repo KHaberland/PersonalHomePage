@@ -10,6 +10,11 @@ export function htmlToPlainText(html: string): string {
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<\/?[a-zA-Z][^>]*>/g, '')
     .replace(/&nbsp;|&#160;|&#xA0;/gi, ' ')
+    .replace(/&quot;|&#34;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
     .replace(/\u00A0/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

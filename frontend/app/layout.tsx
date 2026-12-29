@@ -1,5 +1,6 @@
 import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import './globals.css';
 import { SuppressExtensionErrors } from '@/components/SuppressExtensionErrors';
 import { getBaseUrl, SITE_NAME } from '@/lib/seo';
@@ -25,15 +26,24 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
   },
+  icons: {
+    icon: '/icon.svg',
+  },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const localeHeader = (await headers()).get('x-next-locale');
+  const lang =
+    localeHeader === 'ru' || localeHeader === 'lv' || localeHeader === 'en'
+      ? localeHeader
+      : 'en';
+
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang={lang} className={inter.variable}>
       <body
         className={`${inter.className} antialiased bg-background text-foreground min-h-screen`}
       >

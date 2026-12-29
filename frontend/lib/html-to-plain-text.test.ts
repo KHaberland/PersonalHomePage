@@ -18,6 +18,12 @@ describe('htmlToPlainText', () => {
     );
   });
 
+  it('decodes common HTML entities after stripping tags', () => {
+    expect(
+      htmlToPlainText('<p><i>Book &quot;MIG / MAG&quot; &amp; gases</i></p>')
+    ).toBe('Book "MIG / MAG" & gases');
+  });
+
   it('keeps thickness comparison signs that look like broken HTML tags', () => {
     expect(
       htmlToPlainText(

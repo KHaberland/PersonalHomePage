@@ -48,13 +48,13 @@ export function CmsText({
 
   // span (not button): CmsText often wraps labels inside <button>/<a>; nested <button> breaks HTML + hydration
   return (
-    <span className={`group/cms relative inline ${className}`.trim()}>
+    <span className={`group/cms relative ${className || 'inline'}`.trim()}>
       {children}
       <span
         role="button"
         tabIndex={0}
         title="Редактировать в Django Admin"
-        className="ml-1 inline-flex max-w-[12rem] cursor-pointer truncate align-middle rounded bg-amber-200/90 px-1 py-0.5 text-[10px] font-mono leading-none text-amber-950 opacity-0 transition-opacity group-hover/cms:opacity-100 group-focus-within/cms:opacity-100 print:hidden"
+        className="absolute inset-0 z-20 flex cursor-pointer items-center overflow-hidden rounded bg-amber-200/95 px-1 text-[10px] font-mono leading-none text-amber-950 opacity-0 pointer-events-none transition-opacity group-hover/cms:pointer-events-auto group-hover/cms:opacity-100 group-focus-within/cms:pointer-events-auto group-focus-within/cms:opacity-100 print:hidden"
         onClick={openAdmin}
         onKeyDown={(event) => {
           if (event.key === 'Enter' || event.key === ' ') {

@@ -1,4 +1,5 @@
-@import 'tailwindcss';
+/* Relative path: Turbopack wrongly resolves bare 'tailwindcss' from monorepo root */
+@import '../node_modules/tailwindcss/index.css';
 
 /* ============================================
    4.1 Визуальный стиль — индустриальный дизайн
@@ -58,6 +59,10 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  padding-bottom: var(--cookie-banner-offset, 0px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,17 +238,111 @@ body {
   margin-top: 0.25rem;
 }
 
+/* Rich CMS HTML (experience cases, CKEditor lists/paragraphs) */
+.cms-rich-text p {
+  margin: 0 0 0.5rem;
+}
+
+.cms-rich-text p:last-child {
+  margin-bottom: 0;
+}
+
+.cms-rich-text ul,
+.cms-rich-text ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.cms-rich-text ul {
+  list-style-type: disc;
+}
+
+.cms-rich-text ol {
+  list-style-type: decimal;
+}
+
+.cms-rich-text li {
+  margin-top: 0.25rem;
+}
+
+.cms-rich-text li:first-child {
+  margin-top: 0;
+}
+
 .blog-content img {
   margin-top: 1rem;
   max-width: 100%;
   border-radius: 0.5rem;
 }
 
+.blog-content table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+}
+
+.blog-content th,
+.blog-content td {
+  padding: 0.6em;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.blog-content th {
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.blog-content .figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 1.1em 0;
+}
+
+.blog-content figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.blog-content figure svg,
+.blog-content figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0;
+  border-radius: 0;
+  background: #f2f6fa;
+}
+
+.blog-content svg text {
+  font:
+    600 16px system-ui,
+    sans-serif;
+  fill: #233246;
+}
+
+.blog-content figcaption {
+  padding: 10px 14px;
+  font-size: 0.925rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 650px) {
+  .blog-content .figures {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Hero H1: длинный заголовок — меньше базового h1, чтобы укладывался примерно в 2 строки */
 .hero-title-line1 {
-  font-size: clamp(1.35rem, 4vw + 0.55rem, 2.45rem);
+  font-size: clamp(1.15rem, 4.6vw + 0.35rem, 2.45rem);
   text-wrap: balance;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /* Hero: вторая строка — text-lg / sm:text-xl + 1pt */
@@ -879,6 +978,18 @@ body {
 .sg-wizard-step-completed .sg-wizard-step-number {
   border-color: color-mix(in srgb, var(--accent-orange) 40%, transparent);
   background: color-mix(in srgb, var(--accent-orange) 8%, transparent);
+}
+
+.sg-wizard-step-hint {
+  margin: 0 0 2.25rem;
+  color: color-mix(in srgb, var(--foreground) 45%, transparent);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+.sg-gas-compare-card-selected {
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--accent-orange) 35%, transparent);
 }
 
 .sg-wizard-card {

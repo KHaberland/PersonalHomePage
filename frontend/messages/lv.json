@@ -3,7 +3,7 @@
     "defaultTitle": "Olegs Suvorovs | Metināšanas inženieris",
     "defaultDescription": "Inženiertehnisko lēmumu sistēma metināšanai: risinājumu modeļi, praktisks pierādījums, strukturētas zināšanas un aprēķinu rīki MIG/MAG, TIG, gāzēm un defektiem.",
     "homeTitle": "Olegs Suvorovs | Metināšanas inženieris",
-    "homeDescription": "International Welding Engineer sākumlapa: sekojiet ceļam loģika -> pierādījums -> zināšanas un pēc tam pārbaudiet parametrus ar rīkiem.",
+    "homeDescription": "Sākumlapa starptautiskajam metināšanas inženierim: sekojiet ceļam loģika -> pierādījums -> zināšanas un pēc tam pārbaudiet parametrus ar rīkiem.",
     "aboutTitle": "Par mani | Olegs Suvorovs — metināšanas inženieris",
     "aboutDescription": "Biogrāfija, izglītība un kvalifikācijas metināšanas inženiera Oļega Suvorova. MMA/MAG, TIG sertifikāti.",
     "experienceTitle": "Profesionālā pieredze | Olegs Suvorovs",
@@ -15,7 +15,7 @@
     "bookTitle": "Grāmata \"MAG/MIG metināšana\" | Olegs Suvorovs",
     "bookDescription": "Statisks autoritātes materiāls no Oļega Suvorova: MAG/MIG metināšanas grāmata stiprina uzticamību, bet neaizstāj zināšanu bāzi vai bloga arhīvu.",
     "toolsTitle": "Rīki | Metināšanas kalkulatori",
-    "toolsDescription": "Aprēķinu slānis metināšanas parametriem: siltuma ievade, gāzes plūsma, aizsarggāze, griešana, izmaksas un režīmi.",
+    "toolsDescription": "Aprēķinu slānis metināšanas parametriem: aizsarggāzes izvēle un gāzes plūsma.",
     "knowledgeTitle": "Metināšanas zināšanu bāze | Raksti",
     "knowledgeDescription": "Strukturēti skaidrojumi par metināšanas procesiem, gāzēm, metalurģiju un defektiem. Izmantojiet kā atsauces slāni pirms risinājuma modeļa pielietošanas.",
     "blogTitle": "Tehniskais blogs | Publikācijas",
@@ -36,25 +36,9 @@
         "name": "Aizsarggāzes kalkulators",
         "description": "Ievade: materiāls, process un biezums; izvade: aizsarggāzes maisījums ar ISO apzīmējumu un kritēriju vērtējumiem."
       },
-      "heatInput": {
-        "name": "Siltuma ievades kalkulators",
-        "description": "Ievade: spriegums, strāva un ātrums; izvade: siltuma ievade."
-      },
       "gasFlow": {
         "name": "Gāzes plūsmas kalkulators",
         "description": "Ievade: plūsma un laiks; izvade: gāzes tilpums un balona ilgums."
-      },
-      "gasCutting": {
-        "name": "Gāzu griešanas kalkulators",
-        "description": "Ievade: biezums un deggāze; izvade: orientējošas griešanas vērtības."
-      },
-      "weldingCost": {
-        "name": "Metināšanas izmaksu kalkulators",
-        "description": "Ievade: cenas, gāze un laiks; izvade: orientējošs izmaksu sadalījums."
-      },
-      "weldingParameters": {
-        "name": "Metināšanas parametru kalkulators",
-        "description": "Ievade: savienojums un biezums; izvade: sākuma metināšanas parametri."
       }
     }
   },
@@ -64,5 +48,10 @@
     "fallbackBio": "<p class='home-about-p'>Es esmu metināšanas inženieris (IWE) ar praktisku pieredzi ražošanā un pedagoģisko darbu. Mana ceļš metināšanā sākās 2011. gadā pēc apmācības MMA un MAG procesos 3. Rīgas arodskolā.</p><p class='home-about-p'>Gadu gaitā, strādājot par metinātāju, esmu ieguvis pieredzi dažādās ražošanas uzņēmumos, sākot no remonta metināšanas darbiem līdz armatūras karkasu un metāla konstrukciju izgatavošanai. Tas sniedza man dziļu izpratni par metinātāja darbu reālos apstākļos un atšķirību starp teoriju un praksi.</p><p class='home-about-p'>Gandrīz trīs gadus esmu pasniedzis materiālzinības, tehnoloģiju un vadījis praktiskās metināšanas nodarbības Rīgas mācību centrā, uzsverot prasmes, kas tieši pielietojamas darbā.</p><p class='home-about-p'>Pašlaik strādāju par metināšanas inženieri starptautiskā uzņēmumā, kas nodarbojas ar gāzu ražošanu un tirdzniecību. Šajā darbā es sadarbojos ar vadītājiem, sniedzu konsultācijas par aizsarg- un degošo gāzu izvēli, veicu testus, piedalos metināšanas tehnoloģiju korekcijā, optimizēju kvalitāti un procesa stabilitāti.</p><p class='home-about-p'>Esmu grāmatas par MAG/MIG metināšanu autors.</p><p class='home-about-p home-about-p--gap-lg'>Man ir bakalaura un maģistra grāds inženierzinātnēs specialitātē «Ierīču būve», pabeidzu Rīgas Tehnisko universitāti. Esmu izgājis papildapmācību: metināšanas koordinatora sagatavošanas kurss saskaņā ar DVS-IIW 1170 — «Starptautiskais metināšanas inženieris (IWE)», International Welding Engineer (IWE).</p>",
     "fallbackEducation": "",
     "fallbackQualifications": ""
+  },
+  "notFound": {
+    "title": "Lapa nav atrasta",
+    "description": "Pieprasītā lapa neeksistē vai ir pārvietota.",
+    "homeCta": "Uz sākumlapu"
   }
 }

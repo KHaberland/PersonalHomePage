@@ -12,8 +12,11 @@ import {
   getCalculatorChromeText,
   getCalculatorPageText,
   getCalculatorProps,
+  getShieldingGasWizardText,
 } from '@/lib/calculator-content';
 import { getCmsPage } from '@/lib/cms-content';
+import { buildFallbackTools } from '@/lib/fallback-content';
+import { localizeCalculator } from '@/lib/localize-calculator';
 import { createPageMetadata } from '@/lib/metadata';
 
 export function generateStaticParams() {
@@ -24,6 +27,42 @@ const fallbackTools: { name: string; slug: string }[] = [
   { name: 'Shielding Gas Calculator', slug: 'shielding-gas' },
   { name: 'Gas Flow Calculator', slug: 'gas-flow' },
 ];
+
+const STATIC_EXAMPLE_COPY = {
+  en: {
+    material: 'Material',
+    process: 'Process',
+    thickness: 'Thickness',
+    gas: 'Gas',
+    result: 'Result',
+    flowExample: '12 L/min × 45 min',
+    volumeExample: '→ ≈ 540 L',
+    cylinderExample: 'e.g. 10 m³ cylinder',
+    scoreExample: 'ISO · score 1–5',
+  },
+  ru: {
+    material: 'Материал',
+    process: 'Процесс',
+    thickness: 'Толщина',
+    gas: 'Газ',
+    result: 'Результат',
+    flowExample: '12 л/мин × 45 мин',
+    volumeExample: '→ ≈ 540 л',
+    cylinderExample: 'напр. баллон 10 м³',
+    scoreExample: 'ISO · оценка 1–5',
+  },
+  lv: {
+    material: 'Materiāls',
+    process: 'Process',
+    thickness: 'Biezums',
+    gas: 'Gāze',
+    result: 'Rezultāts',
+    flowExample: '12 l/min × 45 min',
+    volumeExample: '→ ≈ 540 l',
+    cylinderExample: 'piem., 10 m³ balons',
+    scoreExample: 'ISO · vērtējums 1–5',
+  },
+} as const;
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -39,11 +78,16 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   if (!isCalculatorSlug(slug)) return {};
   const lang = langFromLocale(locale);
+  const tHome = await getTranslations({ locale, namespace: 'home' });
+  const fallbackLocalized = buildFallbackTools(tHome);
   const apiTools = await getTools(lang).catch(() => []);
   const tool =
     apiTools.find((t) => t.slug === slug) ??
+    fallbackLocalized.find((t) => t.slug === slug) ??
     fallbackTools.find((t) => t.slug === slug);
-  const toolName = tool?.name ?? slug;
+  const toolName = tool
+    ? localizeCalculator(tool, fallbackLocalized, lang).name
+    : slug;
   const t = await getTranslations({ locale, namespace: 'seo' });
   const baseDesc = t('toolsDescription');
   return createPageMetadata({
@@ -63,13 +107,19 @@ export default async function CalculatorPage({ params }: Props) {
     notFound();
   }
 
-  const [apiTools, content] = await Promise.all([
+  const [tHome, apiTools, content] = await Promise.all([
+    getTranslations({ locale, namespace: 'home' }),
     getTools(lang).catch(() => []),
     getCmsPage('calculators', locale),
   ]);
-  const tool =
+  const fallbackLocalized = buildFallbackTools(tHome);
+  const rawTool =
     apiTools.find((t) => t.slug === slug) ??
+    fallbackLocalized.find((t) => t.slug === slug) ??
     fallbackTools.find((t) => t.slug === slug);
+  const tool = rawTool
+    ? localizeCalculator(rawTool, fallbackLocalized, lang)
+    : undefined;
 
   const CalculatorComponent = await loadCalculator(slug);
   if (!CalculatorComponent) notFound();
@@ -78,6 +128,19 @@ export default async function CalculatorPage({ params }: Props) {
   const pageText = getCalculatorPageText(content, slug, calculatorFallback);
   const chromeText = getCalculatorChromeText(content, calculatorFallback);
   const calculatorProps = getCalculatorProps(content, slug, calculatorFallback);
+  const wizardText = getShieldingGasWizardText(content, calculatorFallback);
+  const exampleCopy = STATIC_EXAMPLE_COPY[lang];
+  const exampleLabels = {
+    material: wizardText.stepMaterial || exampleCopy.material,
+    process: wizardText.stepProcess || exampleCopy.process,
+    thickness: wizardText.stepThickness || exampleCopy.thickness,
+    gas: wizardText.stepGas || exampleCopy.gas,
+    result: wizardText.stepResult || exampleCopy.result,
+    flowExample: exampleCopy.flowExample,
+    volumeExample: exampleCopy.volumeExample,
+    cylinderExample: exampleCopy.cylinderExample,
+    scoreExample: exampleCopy.scoreExample,
+  };
 
   return (
     <Section container="narrow" bordered={false} scrollMargin={false}>
@@ -100,7 +163,7 @@ export default async function CalculatorPage({ params }: Props) {
           {pageText.exampleTitle}
         </h2>
         <p className="caption mb-4">{pageText.exampleCaption}</p>
-        <CalculatorStaticExample slug={slug} />
+        <CalculatorStaticExample slug={slug} labels={exampleLabels} />
       </section>
 
       <section

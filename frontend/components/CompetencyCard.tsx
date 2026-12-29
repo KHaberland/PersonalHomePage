@@ -4,14 +4,16 @@ import type { ReactNode } from 'react';
 export type CompetencyCardVariant = 'technical' | 'business';
 
 type CompetencyCardProps = {
-  title: string;
-  description: string;
+  title: ReactNode;
+  description: ReactNode;
   icon: ReactNode;
   /** Технические навыки (оранжевый акцент) или результаты для бизнеса (синий) */
   variant?: CompetencyCardVariant;
   /** Верхнее изображение (например, кейсы на главной) */
   imageSrc?: string;
   imageAlt?: string;
+  /** Отступ между заголовком и описанием (по умолчанию как gap-3) */
+  titleToDescriptionClassName?: string;
 };
 
 export function CompetencyCard({
@@ -21,13 +23,14 @@ export function CompetencyCard({
   variant = 'technical',
   imageSrc,
   imageAlt,
+  titleToDescriptionClassName = 'mb-3',
 }: CompetencyCardProps) {
   const hasImage = Boolean(imageSrc);
   const isBusiness = variant === 'business';
 
   return (
     <article
-      className={`card flex h-full min-h-0 flex-col gap-3 overflow-hidden ${hasImage ? 'p-0' : 'p-5'} ${isBusiness ? 'competency-card--business' : ''}`}
+      className={`card flex h-full min-h-0 flex-col overflow-hidden ${hasImage ? 'p-0' : 'p-5'} ${isBusiness ? 'competency-card--business' : ''}`}
     >
       {hasImage && imageSrc && (
         <div className="relative aspect-[16/10] w-full shrink-0 border-b border-border">
@@ -40,15 +43,17 @@ export function CompetencyCard({
           />
         </div>
       )}
-      <div
-        className={`flex min-h-0 flex-1 flex-col gap-3 ${hasImage ? 'p-5' : ''}`}
-      >
+      <div className={`flex min-h-0 flex-1 flex-col ${hasImage ? 'p-5' : ''}`}>
         <div
-          className={`flex h-12 w-12 items-center justify-center rounded-lg ${isBusiness ? 'competency-accent-blue bg-accent-blue/15' : 'competency-accent-orange bg-accent-orange/10'}`}
+          className={`mb-3 flex h-12 w-12 items-center justify-center rounded-lg ${isBusiness ? 'competency-accent-blue bg-accent-blue/15' : 'competency-accent-orange bg-accent-orange/10'}`}
         >
           {icon}
         </div>
-        <h3 className="heading-3 text-foreground">{title}</h3>
+        <h3
+          className={`heading-3 text-foreground ${description ? titleToDescriptionClassName : ''}`}
+        >
+          {title}
+        </h3>
         {description ? (
           <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/80">
             {description}

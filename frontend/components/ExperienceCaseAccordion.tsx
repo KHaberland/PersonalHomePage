@@ -1,7 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { useId, useState } from 'react';
+import { Fragment, type ReactNode, useId, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 
 export type ExperienceCaseItem = {
@@ -108,8 +107,12 @@ export function ExperienceCaseAccordion({ items, labels }: Props) {
                       href={item.moreHref}
                       className="link-accent inline-flex items-center gap-1"
                     >
-                      {item.moreLabel}
-                      <span aria-hidden>→</span>
+                      <Fragment key="case-more-label">
+                        {item.moreLabel}
+                      </Fragment>
+                      <span key="case-more-arrow" aria-hidden>
+                        →
+                      </span>
                     </Link>
                   ) : null}
                 </div>

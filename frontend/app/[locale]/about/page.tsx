@@ -162,7 +162,7 @@ export default async function AboutPage({ params }: Props) {
     Boolean
   ) as string[];
   const showProfileRecord = Boolean(
-    profileRecordText('title') || profileRecordText('footerUpdated')
+    profileRecordText('lastReviewed') || profileRecordText('description')
   );
   const jsonLd = createAboutJsonLd({
     locale,
@@ -351,41 +351,21 @@ export default async function AboutPage({ params }: Props) {
 
       {showProfileRecord ? (
         <section className="card card-passive card-passive-accent mt-16 p-6 md:p-8">
-          {profileRecordText('title') ? (
-            <h2 className="mb-4 text-sm font-semibold leading-snug text-foreground">
-              {profileCms('title')}
-            </h2>
-          ) : null}
-
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-foreground/60">
-            {profileRecordText('versionLabel') ||
-            profileRecordText('version') ? (
-              <p>
-                <span className="font-semibold text-foreground">
-                  {profileCms('versionLabel')}
-                </span>{' '}
-                {profileCms('version')}
-              </p>
-            ) : null}
-            {profileRecordText('lastReviewedLabel') ||
-            profileRecordText('lastReviewed') ? (
-              <p>
-                <span className="font-semibold text-foreground">
-                  {profileCms('lastReviewedLabel')}
-                </span>{' '}
-                {profileCms('lastReviewed')}
-              </p>
-            ) : null}
-          </div>
-
-          {profileRecordText('description') ? (
-            <p className="mt-4 max-w-3xl text-xs leading-relaxed text-foreground/80">
-              {profileCms('description')}
+          {profileRecordText('lastReviewedLabel') ||
+          profileRecordText('lastReviewed') ? (
+            <p className="text-left text-xs text-foreground/60">
+              <span className="font-semibold text-foreground">
+                {profileCms('lastReviewedLabel')}
+              </span>
+              {profileRecordText('lastReviewed') ? (
+                <> {profileCms('lastReviewed')}</>
+              ) : null}
             </p>
           ) : null}
-          {profileRecordText('footerUpdated') ? (
-            <p className="mt-5 text-xs font-medium uppercase tracking-wide text-foreground/60">
-              {profileCms('footerUpdated')}
+
+          {profileRecordText('description') ? (
+            <p className="mt-3 max-w-3xl text-xs leading-relaxed text-foreground/80">
+              {profileCms('description')}
             </p>
           ) : null}
         </section>

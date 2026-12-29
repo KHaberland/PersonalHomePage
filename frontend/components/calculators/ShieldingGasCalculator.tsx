@@ -83,6 +83,34 @@ export function ShieldingGasCalculator({ texts }: CalculatorProps) {
     [text]
   );
 
+  const stepHint = useMemo(() => {
+    if (step === 1) {
+      return text(
+        'shieldingGas.wizard.stepMaterialHint',
+        'Select the base metal composition: Fe steel — carbon steel; Cr-Ni steel — corrosion-resistant (austenitic stainless) steel; Al alloy — aluminium and aluminium alloys.'
+      );
+    }
+    if (step === 2) {
+      return text(
+        'shieldingGas.wizard.stepProcessHint',
+        'Select the welding process: MAG — welding with mechanical wire feed in active shielding gases; MIG — welding with mechanical wire feed in inert shielding gases; TIG — welding with a non-consumable tungsten electrode in inert shielding gases.'
+      );
+    }
+    if (step === 3) {
+      return text(
+        'shieldingGas.wizard.stepThicknessHint',
+        'Select the thickness of the material to be welded: < 10 (5) mm — less than 10(5) mm; > 10 (5) mm - more than 10 (5) mm'
+      );
+    }
+    if (step === 4) {
+      return text(
+        'shieldingGas.wizard.stepGasHint',
+        'Select a suitable shielding gas.'
+      );
+    }
+    return '';
+  }, [step, text]);
+
   const goToStep = useCallback(
     (target: number) => {
       if (!calculator || target < 1 || target > 5) return;
@@ -184,6 +212,7 @@ export function ShieldingGasCalculator({ texts }: CalculatorProps) {
   return (
     <div className="sg-wizard">
       <WizardProgress currentStep={step} labels={stepLabels} />
+      {stepHint ? <p className="sg-wizard-step-hint">{stepHint}</p> : null}
 
       {step === 1 && (
         <StepMaterial {...sharedProps} onSelect={handleSelectMaterial} />

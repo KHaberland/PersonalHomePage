@@ -17,8 +17,9 @@ import type {
 import { getCmsPage } from '@/lib/cms-content';
 import { cmsText } from '@/lib/cms-page-text';
 import { absolutizeMediaUrlsInHtml } from '@/lib/media-url';
+import { htmlToPlainText } from '@/lib/html-to-plain-text';
 import { createArticleMetadata } from '@/lib/metadata';
-import { getBaseUrl, getCanonicalUrl } from '@/lib/seo';
+import { getBaseUrl, getCanonicalUrl, toPublicAssetUrl } from '@/lib/seo';
 
 const CMS_PAGE = 'blog';
 
@@ -60,12 +61,12 @@ export async function generateMetadata({ params }: Props) {
   const post = await getPost(slug, lang).catch(() => null);
   if (!post) return {};
   const coverSrc = post.cover_image
-    ? getImageSrc(post.cover_image) || undefined
+    ? toPublicAssetUrl(getImageSrc(post.cover_image) || post.cover_image)
     : undefined;
   return createArticleMetadata({
     locale,
     title: post.title,
-    description: post.excerpt || post.title,
+    description: htmlToPlainText(post.excerpt || '') || post.title,
     path: `/blog/${slug}`,
     image: coverSrc,
     imageAlt: post.title,
@@ -105,8 +106,8 @@ export default async function BlogPostPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    description: post.excerpt,
-    image: coverFullUrl,
+    description: htmlToPlainText(post.excerpt || '') || post.title,
+    image: coverFullUrl ? toPublicAssetUrl(coverFullUrl) : undefined,
     datePublished: post.published_at ?? post.created_at,
     dateModified: post.updated_at ?? post.published_at ?? post.created_at,
     author: post.author
